@@ -1,0 +1,19 @@
+﻿cmd : [eval]:1
+Au caractère Ligne:1 : 1
++ cmd /c node -e "fetch('https://data.sncf.com/api/explore/v2.1/catalog ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([eval]:1:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+fetch('https://data.sncf.com/api/explore/v2.1/catalog/datasets/liste-des-gares').then(r=,alt:j.alternative_exports,meta
+s:j.metas
+                                                                                        ^
+Expression expected
+
+SyntaxError: Unexpected token ','
+    at makeContextifyScript (node:internal/vm:194:14)
+    at compileScript (node:internal/process/execution:388:10)
+    at evalTypeScript (node:internal/process/execution:260:22)
+    at node:internal/main/eval_string:71:3
+
+Node.js v24.22.1

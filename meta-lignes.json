@@ -1,0 +1,7 @@
+﻿cmd : Le processus ne peut pas accéder au fichier car ce fichier est utilisé par un autre processus.
+Au caractère Ligne:1 : 1
++ cmd /c node -e "fetch('https://data.sncf.com/api/explore/v2.1/catalog ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Le processus ne...utre processus.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

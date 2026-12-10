@@ -1,0 +1,13 @@
+{
+  "generatedAt": "2026-11-23T15:05:58.808Z",
+  "national": {
+    "lineCount": 717,
+    "stationCount": 2550,
+    "source": "SNCF Réseau (RFN)"
+  },
+  "idf": {
+    "segmentCount": 1255,
+    "stationCount": 964,
+    "source": "Île-de-France Mobilités & RATP"
+  }
+}

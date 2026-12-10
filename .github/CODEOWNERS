@@ -1,0 +1,6 @@
+# Files that govern AI agents and CI are reviewed by the hub maintainer.
+/AGENTS.md   @Antschw
+/CLAUDE.md   @Antschw
+/GEMINI.md   @Antschw
+/.agents/    @Antschw
+/.github/    @Antschw

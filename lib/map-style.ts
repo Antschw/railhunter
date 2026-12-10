@@ -1,0 +1,148 @@
+export const MAP_STYLE = {
+  version: 8,
+  name: 'RailHunter',
+  glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+  sources: {
+    ofm: {
+      type: 'vector',
+      url: 'https://tiles.openfreemap.org/planet',
+      attribution: 'OpenFreeMap · OpenStreetMap',
+    },
+  },
+  layers: [
+    {
+      id: 'background',
+      type: 'background',
+      paint: { 'background-color': '#eef2f6' },
+    },
+    {
+      id: 'landcover',
+      type: 'fill',
+      source: 'ofm',
+      'source-layer': 'landcover',
+      paint: { 'fill-color': '#e7ede4', 'fill-opacity': 0.65 },
+    },
+    {
+      id: 'park',
+      type: 'fill',
+      source: 'ofm',
+      'source-layer': 'park',
+      paint: { 'fill-color': '#e3ecdf', 'fill-opacity': 0.85 },
+    },
+    {
+      id: 'water',
+      type: 'fill',
+      source: 'ofm',
+      'source-layer': 'water',
+      paint: { 'fill-color': '#d6e4f1' },
+    },
+    {
+      id: 'waterway',
+      type: 'line',
+      source: 'ofm',
+      'source-layer': 'waterway',
+      paint: {
+        'line-color': '#d6e4f1',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 4, 0.4, 10, 2],
+      },
+    },
+    {
+      id: 'boundary',
+      type: 'line',
+      source: 'ofm',
+      'source-layer': 'boundary',
+      filter: ['<=', ['get', 'admin_level'], 4],
+      paint: {
+        'line-color': '#c6cfdb',
+        'line-width': 1,
+        'line-dasharray': [3, 2],
+      },
+    },
+    {
+      id: 'road-casing',
+      type: 'line',
+      source: 'ofm',
+      'source-layer': 'transportation',
+      filter: [
+        'all',
+        ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
+        ['!=', ['get', 'brunnel'], 'tunnel'],
+      ],
+      paint: {
+        'line-color': '#dfe6ee',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 1, 10, 4],
+        'line-opacity': 0.9,
+      },
+    },
+    {
+      id: 'road',
+      type: 'line',
+      source: 'ofm',
+      'source-layer': 'transportation',
+      filter: [
+        'all',
+        ['in', ['get', 'class'], ['literal', ['motorway', 'trunk', 'primary', 'secondary']]],
+        ['!=', ['get', 'brunnel'], 'tunnel'],
+      ],
+      paint: {
+        'line-color': '#ffffff',
+        'line-width': ['interpolate', ['linear'], ['zoom'], 5, 0.6, 10, 2.8],
+      },
+    },
+    {
+      id: 'place-suburb',
+      type: 'symbol',
+      source: 'ofm',
+      'source-layer': 'place',
+      filter: ['in', ['get', 'class'], ['literal', ['suburb', 'neighbourhood']]],
+      minzoom: 12,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': 11,
+      },
+      paint: {
+        'text-color': '#64748b',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.2,
+      },
+    },
+    {
+      id: 'place-town',
+      type: 'symbol',
+      source: 'ofm',
+      'source-layer': 'place',
+      filter: ['in', ['get', 'class'], ['literal', ['town', 'village']]],
+      minzoom: 9,
+      maxzoom: 13,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Regular'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 9, 10, 12, 12],
+      },
+      paint: {
+        'text-color': '#475569',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.4,
+      },
+    },
+    {
+      id: 'place-city',
+      type: 'symbol',
+      source: 'ofm',
+      'source-layer': 'place',
+      filter: ['==', ['get', 'class'], 'city'],
+      maxzoom: 12,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 5, 11, 10, 15],
+      },
+      paint: {
+        'text-color': '#1e293b',
+        'text-halo-color': '#ffffff',
+        'text-halo-width': 1.8,
+      },
+    },
+  ],
+} as const;
