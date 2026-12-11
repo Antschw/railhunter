@@ -1,0 +1,87 @@
+# Both artefacts are always released with the same version from the same tag:
+# the fr.schwager:railhunter Maven jar and the @antschw/railhunter Angular
+# library are consumed together by the schwager.fr hub.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  maven:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # SCHWAGER_PACKAGES_TOKEN must hold both read:packages and write:packages
+      # for the release: it reads the hub parent POM and shared libraries from
+      # GitHub Packages and publishes fr.schwager:railhunter to this repository.
+      # Publishing with GITHUB_TOKEN alone is not possible because the hub
+      # packages live in another repository.
+      - name: Set up Java 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: "25"
+          distribution: temurin
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: SCHWAGER_PACKAGES_TOKEN
+
+      - name: Compute the version from the tag
+        # Tag without the leading "v": v1.2.3 -> 1.2.3
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Deploy Maven artefact
+        working-directory: backend
+        env:
+          SCHWAGER_PACKAGES_TOKEN: ${{ secrets.SCHWAGER_PACKAGES_TOKEN }}
+        run: ./mvnw -B -Drevision="$VERSION" deploy -DskipTests -Dspotless.skip=true
+
+  npm:
+    needs: maven
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+          registry-url: https://npm.pkg.github.com
+          scope: "@antschw"
+
+      - name: Compute the version from the tag
+        # Tag without the leading "v": v1.2.3 -> 1.2.3
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SCHWAGER_PACKAGES_TOKEN }}
+        run: npm ci
+
+      - name: Build library
+        run: npx ng build railhunter
+
+      - name: Set release version on the built package
+        working-directory: frontend/dist/railhunter
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SCHWAGER_PACKAGES_TOKEN }}
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Publish npm artefact
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.SCHWAGER_PACKAGES_TOKEN }}
+        run: npm publish dist/railhunter
