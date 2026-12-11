@@ -14,8 +14,8 @@
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@antschw/schwager-app-api": "^1.0.0",
-    "@antschw/schwager-ui": "^1.0.0",
+    "@antschw/schwager-app-api": "~2026.0.0",
+    "@antschw/schwager-ui": "~2026.0.0",
     "@jsverse/transloco": "^8.4.0"
   }
 }

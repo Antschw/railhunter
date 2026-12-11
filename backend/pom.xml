@@ -5,7 +5,7 @@
     <parent>
         <groupId>fr.schwager</groupId>
         <artifactId>schwager-build-parent</artifactId>
-        <version>1.0.0</version>
+        <version>2026.0.0</version>
         <relativePath/>
     </parent>
 
@@ -18,7 +18,7 @@
     <description>RailHunter application module for the schwager.fr hub: train journeys, map, statistics and leaderboard</description>
 
     <properties>
-        <revision>0.1.0-SNAPSHOT</revision>
+        <revision>2026.0.0-SNAPSHOT</revision>
     </properties>
 
     <repositories>
@@ -82,6 +82,18 @@
 
     <build>
         <plugins>
+            <!-- Implementation-Version in the manifest: the ping endpoint reports the released version. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>flatten-maven-plugin</artifactId>
