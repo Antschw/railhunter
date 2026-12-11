@@ -42,9 +42,6 @@ jobs:
         run: ./mvnw -B --no-transfer-progress verify
 
   frontend:
-    # The Angular workspace does not exist yet; run this job only once
-    # frontend/package.json is present.
-    if: hashFiles('frontend/package.json') != ''
     runs-on: ubuntu-latest
     defaults:
       run:
