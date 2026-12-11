@@ -1,0 +1,39 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "railhunter": {
+      "projectType": "library",
+      "root": "projects/railhunter",
+      "sourceRoot": "projects/railhunter/src",
+      "prefix": "rh",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/railhunter/ng-package.json",
+            "tsConfig": "projects/railhunter/tsconfig.lib.json"
+          }
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "projects/railhunter/tsconfig.spec.json",
+            "buildTarget": "railhunter:build"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/railhunter/**/*.ts"]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false,
+    "schematicCollections": ["angular-eslint"]
+  }
+}
