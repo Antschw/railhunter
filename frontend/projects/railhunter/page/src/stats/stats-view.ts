@@ -250,7 +250,12 @@ export class StatsView {
   );
 
   protected readonly stats = computed(() =>
-    computeStatistics(this.store.networkTrips(), this.stations(), this.store.network()),
+    computeStatistics(
+      this.store.networkTrips(),
+      this.stations(),
+      this.store.network(),
+      this.store.regionGrid(),
+    ),
   );
 
   /** The regions with at least one unique kilometre, most covered first. */

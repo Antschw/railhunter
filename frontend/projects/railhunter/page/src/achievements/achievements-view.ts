@@ -97,7 +97,13 @@ export class AchievementsView {
   });
 
   protected readonly achievements = computed(() =>
-    evaluateAchievements(achievementContext(this.store.trips(), this.store.nationalStations())),
+    evaluateAchievements(
+      achievementContext(
+        this.store.trips(),
+        this.store.nationalStations(),
+        this.store.regionGrid(),
+      ),
+    ),
   );
 
   protected readonly unlockedCount = computed(

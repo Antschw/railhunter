@@ -23,6 +23,7 @@ function national(overrides: Partial<NationalStation> = {}): NationalStation {
     aliases: [],
     commune: 'A',
     ridership: 1000,
+    region: 'IDF',
     services: [],
     ...overrides,
   };

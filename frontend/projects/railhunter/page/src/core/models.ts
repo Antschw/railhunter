@@ -17,6 +17,45 @@ export const IDF_TRAIN_TYPES: readonly IdfTrainType[] = ['METRO', 'RER', 'TRANSI
 /** Length of each network, the reference of every coverage percentage. */
 export const NETWORK_KM: Readonly<Record<Network, number>> = { NATIONAL: 27080, IDF: 2087 };
 
+/** The thirteen regions of France, metropolitan and Corsica, as codes; their names are translation keys. */
+export type RegionCode =
+  | 'ARA'
+  | 'BFC'
+  | 'BRE'
+  | 'CVL'
+  | 'GES'
+  | 'HDF'
+  | 'IDF'
+  | 'NOR'
+  | 'NAQ'
+  | 'OCC'
+  | 'PDL'
+  | 'PAC'
+  | 'COR';
+
+/** A region of the grid served by `GET /network/regions`. */
+export interface RegionEntry {
+  readonly code: RegionCode;
+  /** Kilometres of railway network operated in the region, the reference of a coverage percentage. */
+  readonly networkKm: number;
+}
+
+/**
+ * The regions of metropolitan France as a grid of cells, served by `GET /network/regions`.
+ *
+ * @remarks The cell of a point is `column = floor((lon - west) * cellsPerDegree)`,
+ * `row = floor((lat - south) * cellsPerDegree)`. A row is a flat list of pairs `column, index`:
+ * from that column on, the region is `regions[index]`, or none for `-1`.
+ */
+export interface RegionGridData {
+  readonly west: number;
+  readonly south: number;
+  readonly cellsPerDegree: number;
+  readonly columns: number;
+  readonly regions: readonly RegionEntry[];
+  readonly rows: readonly (readonly number[])[];
+}
+
 /** Longitude then latitude. */
 export type Position = readonly [number, number];
 
@@ -53,6 +92,8 @@ export interface NationalStation {
   readonly aliases: readonly string[];
   readonly commune: string;
   readonly ridership: number;
+  /** The region the station sits in, or `null` abroad. */
+  readonly region: RegionCode | null;
   /** `<trainType>:<code>`: two stations sharing one are linked by a direct train of that type. */
   readonly services: readonly string[];
 }

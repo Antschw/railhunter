@@ -10,6 +10,7 @@ import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
 import type { IdfLine, NationalStation, Network, Trip } from '../core/models';
+import type { RegionGrid } from '../core/region-grid';
 import { tripFixture } from '../core/trip-fixtures';
 import { StatsView } from './stats-view';
 
@@ -21,6 +22,7 @@ const LILLE: NationalStation = {
   aliases: [],
   commune: 'Lille',
   ridership: 100000,
+  region: 'HDF',
   services: ['TER:L200'],
 };
 
@@ -42,6 +44,7 @@ function storeStub(trips: readonly Trip[], network: Network = 'NATIONAL') {
     nationalStations: signal<readonly NationalStation[]>([LILLE]),
     idfStations: signal([]),
     idfLines: signal<readonly IdfLine[]>([RER_A]),
+    regionGrid: signal<RegionGrid | null>(null),
     line: (code: string | null) => (code === 'RER A' ? RER_A : undefined),
   };
 }

@@ -10,7 +10,7 @@ import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
 import type { Trip } from '../core/models';
-import { tripFixture } from '../core/trip-fixtures';
+import { regionGridFixture, tripFixture } from '../core/trip-fixtures';
 import { TripsView } from './trips-view';
 
 const BASE = '/api/apps/railhunter';
@@ -76,6 +76,7 @@ describe('TripsView', () => {
     http.expectOne(`${BASE}/network/national/stations`).flush([]);
     http.expectOne(`${BASE}/network/idf/stations`).flush([]);
     http.expectOne(`${BASE}/network/idf/lines`).flush([]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
     fixture.detectChanges();
     return { harness, fixture };
   }

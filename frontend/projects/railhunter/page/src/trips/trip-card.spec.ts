@@ -8,7 +8,7 @@ import { vi, afterEach, beforeEach, describe, expect, it } from 'vitest';
 import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
-import { tripFixture } from '../core/trip-fixtures';
+import { regionGridFixture, tripFixture } from '../core/trip-fixtures';
 import { TripCard } from './trip-card';
 
 const BASE = '/api/apps/railhunter';
@@ -62,6 +62,7 @@ describe('TripCard', () => {
     http.expectOne(`${BASE}/trips`).flush([]);
     http.expectOne(`${BASE}/network/national/stations`).flush([]);
     http.expectOne(`${BASE}/network/idf/stations`).flush([]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
     http.expectOne(`${BASE}/network/idf/lines`).flush([
       {
         code: 'RER A',

@@ -10,6 +10,7 @@ import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
 import type { NationalStation, Trip } from '../core/models';
+import type { RegionGrid } from '../core/region-grid';
 import { tripFixture } from '../core/trip-fixtures';
 import { AchievementsView } from './achievements-view';
 
@@ -22,6 +23,7 @@ const STATIONS: readonly NationalStation[] = [
     aliases: [],
     commune: 'Lille',
     ridership: 100000,
+    region: 'HDF',
     services: ['TER:L200'],
   },
 ];
@@ -35,6 +37,7 @@ function storeStub(trips: readonly Trip[]) {
     nationalStations: signal<readonly NationalStation[]>(STATIONS),
     idfStations: signal([]),
     idfLines: signal([]),
+    regionGrid: signal<RegionGrid | null>(null),
     line: () => undefined,
   };
 }

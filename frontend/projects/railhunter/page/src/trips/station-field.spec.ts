@@ -17,6 +17,7 @@ function station(id: string, name: string): NationalStation {
     aliases: [],
     commune: 'Paris',
     ridership: 1000,
+    region: 'IDF',
     services: [],
   };
 }

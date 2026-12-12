@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import en from '../../i18n/en.json';
 import fr from '../../i18n/fr.json';
+import { regionGridFixture } from './core/trip-fixtures';
 import { RailhunterPage } from './railhunter-page';
 
 const BASE = '/api/apps/railhunter';
@@ -38,6 +39,7 @@ describe('RailhunterPage', () => {
     for (const path of ['trips', 'network/national/stations', 'network/idf/stations'])
       http.expectOne(`${BASE}/${path}`).flush([]);
     http.expectOne(`${BASE}/network/idf/lines`).flush([]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
   }
 
   it('opens the view named in the address once everything is loaded', async () => {

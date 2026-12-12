@@ -11,6 +11,7 @@ import type {
   Leaderboard,
   NationalStation,
   Network,
+  RegionGridData,
   Trip,
   TripRequest,
 } from './models';
@@ -53,6 +54,11 @@ export class RailhunterApi {
 
   idfLines(): Observable<IdfLine[]> {
     return this.http.get<IdfLine[]>(`${BASE_URL}/network/idf/lines`);
+  }
+
+  /** Regions of metropolitan France, as a grid. Cached. */
+  regions(): Observable<RegionGridData> {
+    return this.http.get<RegionGridData>(`${BASE_URL}/network/regions`);
   }
 
   /** Tracks of a network, as lines. */

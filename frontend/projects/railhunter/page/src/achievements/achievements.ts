@@ -1,14 +1,18 @@
-import { NETWORK_KM, type NationalStation, type Trip } from '../core/models';
-import { uniqueKm } from '../stats/coverage';
 import {
-  METROPOLITAN_REGIONS,
-  regionOfPoint,
-  regionOfStation,
+  NETWORK_KM,
+  type NationalStation,
+  type Position,
   type RegionCode,
-} from '../stats/regions';
+  type Trip,
+} from '../core/models';
+import type { RegionGrid } from '../core/region-grid';
+import { distMeters, uniqueKm } from '../stats/coverage';
 
 /** A station of the bottom decile of annual ridership has at most this many travellers a year. */
 export const LOW_RIDERSHIP_MAX = 2196;
+
+/** A path is simplified: its segments are sampled every this many metres at most. */
+const PATH_SAMPLE_METERS = 500;
 
 export type AchievementCategory =
   'distance' | 'coverage' | 'mode' | 'region' | 'station' | 'international';
@@ -22,6 +26,8 @@ export interface AchievementContext {
   readonly hasTer: boolean;
   readonly hasInternational: boolean;
   readonly visitedRegions: ReadonlySet<RegionCode>;
+  /** The regions of the grid whose network is not empty; "eclectique" requires them all. */
+  readonly requiredRegions: readonly RegionCode[];
   readonly hasLowRidershipStation: boolean;
 }
 
@@ -29,7 +35,7 @@ export interface AchievementDefinition {
   readonly id: string;
   readonly category: AchievementCategory;
   /** The value the progress reaches when the achievement unlocks. */
-  readonly target: number;
+  readonly target: number | ((context: AchievementContext) => number);
   /** The current value divided by the target, unclamped; at least 1 means unlocked. */
   readonly progress: (context: AchievementContext) => number;
 }
@@ -111,10 +117,12 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   {
     id: 'eclectique',
     category: 'region',
-    target: METROPOLITAN_REGIONS.length,
+    target: (context) => context.requiredRegions.length,
     progress: (context) =>
-      METROPOLITAN_REGIONS.filter((region) => context.visitedRegions.has(region.code)).length /
-      METROPOLITAN_REGIONS.length,
+      context.requiredRegions.length === 0
+        ? 0
+        : context.requiredRegions.filter((code) => context.visitedRegions.has(code)).length /
+          context.requiredRegions.length,
   },
   {
     id: 'enfant-du-monde',
@@ -124,26 +132,35 @@ export const ACHIEVEMENTS: readonly AchievementDefinition[] = [
   },
 ];
 
-function normalizeName(name: string): string {
-  return name
-    .toLowerCase()
-    .trim()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+/**
+ * The region of an endpoint of a journey: the region of the national station with this id, or,
+ * for an unknown id, the region of the grid at the end of the path.
+ */
+function endpointRegion(
+  stationId: string,
+  endpoint: Position | undefined,
+  stationsById: ReadonlyMap<string, NationalStation>,
+  regionGrid: RegionGrid | null,
+): RegionCode | null {
+  const station = stationsById.get(stationId);
+  if (station) return station.region;
+  return endpoint && regionGrid ? regionGrid.at(endpoint[0], endpoint[1]) : null;
 }
 
 /**
- * Derives the context of every achievement from the journeys of both networks and the national
- * stations (their ridership decides the low-ridership achievement).
+ * Derives the context of every achievement from the journeys of both networks, the national
+ * stations (their region and ridership decide the station achievements) and the region grid.
+ *
+ * @remarks The visited regions come from the path of each journey, sampled every
+ * {@link PATH_SAMPLE_METERS} metres at most because a path is simplified, plus the regions of its
+ * endpoints. A national journey to a station known with a `null` region is international.
  */
 export function achievementContext(
   trips: readonly Trip[],
   nationalStations: readonly NationalStation[],
+  regionGrid: RegionGrid | null,
 ): AchievementContext {
   const stationsById = new Map(nationalStations.map((station) => [station.id, station]));
-  const stationsByName = new Map(
-    nationalStations.map((station) => [normalizeName(station.name), station]),
-  );
 
   let hasNightTrain = false;
   let hasIdfJourney = false;
@@ -152,6 +169,11 @@ export function achievementContext(
   let hasLowRidershipStation = false;
   const visitedRegions = new Set<RegionCode>();
 
+  const visit = (lon: number, lat: number): void => {
+    const region = regionGrid?.at(lon, lat) ?? null;
+    if (region !== null) visitedRegions.add(region);
+  };
+
   const unique = uniqueKm(trips, 'NATIONAL');
 
   for (const trip of trips) {
@@ -159,28 +181,41 @@ export function achievementContext(
     if (trip.network === 'IDF') hasIdfJourney = true;
     if (trip.trainType === 'TER') hasTer = true;
 
-    for (const [stationId, stationName] of [
-      [trip.toId, trip.toName],
-      [trip.fromId, trip.fromName],
-    ] as const) {
-      const station = stationsById.get(stationId) ?? stationsByName.get(normalizeName(stationName));
+    const endpoints: readonly (readonly [string, Position | undefined])[] = [
+      [trip.fromId, trip.path[0]],
+      [trip.toId, trip.path[trip.path.length - 1]],
+    ];
+    for (const [stationId, endpoint] of endpoints) {
+      const station = stationsById.get(stationId);
       if (station && station.ridership > 0 && station.ridership <= LOW_RIDERSHIP_MAX) {
         hasLowRidershipStation = true;
       }
+      if (trip.network === 'NATIONAL' && station && station.region === null) {
+        hasInternational = true;
+      }
+      const region = endpointRegion(stationId, endpoint, stationsById, regionGrid);
+      if (region !== null) visitedRegions.add(region);
     }
 
-    const first = trip.path[0];
-    const last = trip.path[trip.path.length - 1];
-    const fromRegion = regionOfStation(trip.fromName, first?.[0], first?.[1], trip.fromId);
-    const toRegion = regionOfStation(trip.toName, last?.[0], last?.[1], trip.toId);
-    if (fromRegion === null || toRegion === null) hasInternational = true;
-    if (fromRegion !== null) visitedRegions.add(fromRegion);
-    if (toRegion !== null) visitedRegions.add(toRegion);
-
-    for (const point of trip.path) {
-      visitedRegions.add(regionOfPoint(point[0], point[1]));
+    const pts = trip.path;
+    if (pts.length === 1) {
+      visit(pts[0][0], pts[0][1]);
+    }
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1];
+      const b = pts[i];
+      const segLen = distMeters(a, b);
+      const steps = Math.max(1, Math.ceil(segLen / PATH_SAMPLE_METERS));
+      for (let s = 0; s < steps; s++) {
+        const t = (s + 0.5) / steps;
+        visit(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t);
+      }
     }
   }
+
+  const requiredRegions = (regionGrid?.regions ?? [])
+    .filter((region) => region.networkKm > 0)
+    .map((region) => region.code);
 
   return {
     uniqueKm: unique,
@@ -189,6 +224,7 @@ export function achievementContext(
     hasTer,
     hasInternational,
     visitedRegions,
+    requiredRegions,
     hasLowRidershipStation,
   };
 }
@@ -200,7 +236,8 @@ export function evaluateAchievements(context: AchievementContext): readonly Eval
     return {
       id: definition.id,
       category: definition.category,
-      target: definition.target,
+      target:
+        typeof definition.target === 'function' ? definition.target(context) : definition.target,
       unlocked: raw >= 1,
       progress: Math.min(1, Math.max(0, raw)),
     };

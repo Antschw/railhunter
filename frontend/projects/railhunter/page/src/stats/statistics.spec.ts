@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { tripFixture } from '../core/trip-fixtures';
 import type { NationalStation, Trip } from '../core/models';
+import { RegionGrid } from '../core/region-grid';
 import { computePassedStations, computeStatistics } from './statistics';
 
 const LILLE: NationalStation = {
@@ -12,6 +13,7 @@ const LILLE: NationalStation = {
   aliases: [],
   commune: 'Lille',
   ridership: 100000,
+  region: 'HDF',
   services: ['TER:L200'],
 };
 const AMIENS: NationalStation = {
@@ -22,6 +24,7 @@ const AMIENS: NationalStation = {
   aliases: [],
   commune: 'Amiens',
   ridership: 50000,
+  region: 'HDF',
   services: ['TER:L200'],
 };
 const ARRAS: NationalStation = {
@@ -32,8 +35,48 @@ const ARRAS: NationalStation = {
   aliases: [],
   commune: 'Arras',
   ridership: 20000,
+  region: 'HDF',
   services: ['TER:L200'],
 };
+
+const NO_REGION: readonly number[] = [0, -1];
+
+/**
+ * A fictional grid for the specs: cells of one degree from (-5, 41). Row 7 (lat 48-49): IDF in
+ * columns 7-8, ARA from column 9. Rows 8-9 (lat 49-51): HDF in columns 6-8. Row 0: IDF only in
+ * columns 7-8. COR is listed with an empty network.
+ */
+function testGrid(): RegionGrid {
+  return new RegionGrid({
+    west: -5,
+    south: 41,
+    cellsPerDegree: 1,
+    columns: 15,
+    regions: [
+      { code: 'IDF', networkKm: 2087 },
+      { code: 'ARA', networkKm: 3300 },
+      { code: 'HDF', networkKm: 2700 },
+      { code: 'COR', networkKm: 0 },
+    ],
+    rows: [
+      [0, -1, 7, 0, 9, -1],
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      [0, -1, 7, 0, 9, 1],
+      [0, -1, 6, 2, 9, -1],
+      [0, -1, 6, 2, 9, -1],
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+      NO_REGION,
+    ],
+  });
+}
 
 function trip(overrides: Partial<Trip>): Trip {
   return tripFixture(overrides);
@@ -88,7 +131,7 @@ describe('computeStatistics', () => {
     trip({ id: '4', date: null, trainType: 'NIGHT_TRAIN', distanceKm: 900, path: [] }),
   ];
 
-  const stats = computeStatistics(trips, [LILLE, AMIENS, ARRAS], 'NATIONAL');
+  const stats = computeStatistics(trips, [LILLE, AMIENS, ARRAS], 'NATIONAL', testGrid());
 
   it('computes the totals, the unique kilometres and the share of the network', () => {
     expect(stats.totalTrips).toBe(4);
@@ -128,7 +171,53 @@ describe('computeStatistics', () => {
     expect(hdf?.km).toBeGreaterThan(0);
     expect(hdf?.trips).toBe(3);
     expect(hdf?.pctNetwork).toBe(Math.min(100, Math.round(((hdf?.km ?? 0) / 2700) * 1000) / 10));
-    expect(stats.byRegion.find((entry) => entry.code === 'BRE')?.km).toBe(0);
+    // BRE is not in the grid at all, COR has an empty network: both are left out.
+    expect(stats.byRegion.find((entry) => entry.code === 'BRE')).toBeUndefined();
+    expect(stats.byRegion.find((entry) => entry.code === 'COR')).toBeUndefined();
+  });
+
+  it('counts a journey from Paris Gare de Lyon for IDF and not ARA', () => {
+    const paris = computeStatistics(
+      [
+        trip({
+          id: 'p',
+          fromId: 'paris-lyon',
+          fromName: 'Paris Gare de Lyon',
+          toId: 'station-b',
+          toName: 'Amiens',
+          path: [
+            [2.37, 48.85],
+            [2.4, 48.84],
+          ],
+        }),
+      ],
+      [LILLE, AMIENS, ARRAS],
+      'NATIONAL',
+      testGrid(),
+    );
+    const idf = paris.byRegion.find((entry) => entry.code === 'IDF');
+    expect(idf?.km).toBeGreaterThan(0);
+    expect(idf?.trips).toBe(1);
+    expect(paris.byRegion.find((entry) => entry.code === 'ARA')?.km).toBe(0);
+  });
+
+  it('leaves the points without a region out of every region', () => {
+    const outside = computeStatistics(
+      [
+        trip({
+          id: 'x',
+          path: [
+            [-1, 45.5],
+            [-0.5, 45.7],
+          ],
+        }),
+      ],
+      [],
+      'NATIONAL',
+      testGrid(),
+    );
+    expect(outside.byRegion.every((entry) => entry.km === 0)).toBe(true);
+    expect(outside.byRegion.find((entry) => entry.code === 'IDF')?.trips).toBe(0);
   });
 
   it('counts the journeys per month and per year, undated excluded', () => {
@@ -172,6 +261,7 @@ describe('computeStatistics', () => {
       ],
       [],
       'IDF',
+      testGrid(),
     );
     expect(idf.byLine).toEqual([
       { lineCode: 'RER A', trips: 1, km: 40, share: 66.7 },
@@ -180,13 +270,14 @@ describe('computeStatistics', () => {
     expect(idf.networkPct).toBe(0); // no path, nothing covered
   });
 
-  it('returns zeroed statistics for no journey', () => {
-    const empty = computeStatistics([], [LILLE], 'NATIONAL');
+  it('returns zeroed statistics for no journey and no grid', () => {
+    const empty = computeStatistics([], [LILLE], 'NATIONAL', null);
     expect(empty.totalTrips).toBe(0);
     expect(empty.uniqueKm).toBe(0);
     expect(empty.longest).toBeNull();
     expect(empty.shortest).toBeNull();
     expect(empty.byType).toEqual([]);
+    expect(empty.byRegion).toEqual([]);
     expect(empty.perMonth).toEqual([]);
   });
 });

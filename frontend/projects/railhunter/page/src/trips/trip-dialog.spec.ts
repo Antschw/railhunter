@@ -9,7 +9,7 @@ import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
 import type { IdfLine, IdfStation, NationalStation } from '../core/models';
-import { tripFixture } from '../core/trip-fixtures';
+import { regionGridFixture, tripFixture } from '../core/trip-fixtures';
 import { TripDialog } from './trip-dialog';
 
 const BASE = '/api/apps/railhunter';
@@ -23,6 +23,7 @@ const NATIONAL_STATIONS: NationalStation[] = [
     aliases: [],
     commune: 'Paris',
     ridership: 1,
+    region: 'IDF',
     services: ['TGV:SE-MED', 'TER:RFN-1'],
   },
   {
@@ -33,6 +34,7 @@ const NATIONAL_STATIONS: NationalStation[] = [
     aliases: [],
     commune: 'Lyon',
     ridership: 1,
+    region: 'IDF',
     services: ['TGV:SE-MED', 'TER:RFN-2'],
   },
   {
@@ -43,6 +45,7 @@ const NATIONAL_STATIONS: NationalStation[] = [
     aliases: [],
     commune: 'Valence',
     ridership: 1,
+    region: 'IDF',
     services: ['TER:RFN-2'],
   },
 ];
@@ -120,6 +123,7 @@ describe('TripDialog', () => {
     http.expectOne(`${BASE}/network/national/stations`).flush(NATIONAL_STATIONS);
     http.expectOne(`${BASE}/network/idf/stations`).flush(IDF_STATIONS);
     http.expectOne(`${BASE}/network/idf/lines`).flush(IDF_LINES);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
 
     fixture = TestBed.createComponent(TripDialog);
   });

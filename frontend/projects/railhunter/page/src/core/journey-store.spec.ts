@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { JourneyStore } from './journey-store';
-import { tripFixture } from './trip-fixtures';
+import { regionGridFixture, tripFixture } from './trip-fixtures';
 
 const BASE = '/api/apps/railhunter';
 
@@ -35,6 +35,7 @@ describe('JourneyStore', () => {
     http
       .expectOne(`${BASE}/network/idf/lines`)
       .flush([{ code: 'RER A', name: 'RER A', shortName: 'A', mode: 'RER' }]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
   }
 
   it('loads once, then shows the journeys of the current network only', () => {
@@ -46,6 +47,8 @@ describe('JourneyStore', () => {
     store.network.set('IDF');
     expect(store.networkTrips().map((trip) => trip.id)).toEqual(['idf']);
     expect(store.line('RER A')?.shortName).toBe('A');
+    expect(store.regionGrid()?.at(2.5, 40.5)).toBe('IDF');
+    expect(store.regionGrid()?.at(0.5, 40.5)).toBeNull();
   });
 
   it('can be loaded again after a failure', () => {

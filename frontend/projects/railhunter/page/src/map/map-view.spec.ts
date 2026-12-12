@@ -11,7 +11,7 @@ import en from '../../../i18n/en.json';
 import fr from '../../../i18n/fr.json';
 import { JourneyStore } from '../core/journey-store';
 import type { Trip } from '../core/models';
-import { tripFixture } from '../core/trip-fixtures';
+import { regionGridFixture, tripFixture } from '../core/trip-fixtures';
 import { TRAIN_COLORS } from '../core/train-colors';
 import {
   FRANCE_BOUNDS,
@@ -132,6 +132,7 @@ describe('MapView', () => {
       .expectOne(`${BASE}/network/national/stations`)
       .flush([{ id: 'lille', name: 'Lille Flandres', lon: 3.0707, lat: 50.6366 }]);
     http.expectOne(`${BASE}/network/idf/stations`).flush([]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
     http.expectOne(`${BASE}/network/idf/lines`).flush([
       {
         code: 'RER A',

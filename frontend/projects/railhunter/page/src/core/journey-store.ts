@@ -3,6 +3,7 @@ import { Observable, forkJoin, tap } from 'rxjs';
 
 import type { IdfLine, IdfStation, NationalStation, Network, Trip, TripRequest } from './models';
 import { RailhunterApi } from './railhunter-api';
+import { RegionGrid } from './region-grid';
 
 /**
  * The journeys and the railway reference data every view of the application shares.
@@ -18,6 +19,7 @@ export class JourneyStore {
   private readonly national = signal<readonly NationalStation[]>([]);
   private readonly idf = signal<readonly IdfStation[]>([]);
   private readonly lines = signal<readonly IdfLine[]>([]);
+  private readonly grid = signal<RegionGrid | null>(null);
   private readonly status = signal<'idle' | 'loading' | 'ready' | 'failed'>('idle');
 
   /** The network every view currently shows. */
@@ -34,6 +36,8 @@ export class JourneyStore {
   readonly nationalStations = this.national.asReadonly();
   readonly idfStations = this.idf.asReadonly();
   readonly idfLines = this.lines.asReadonly();
+  /** The regions of metropolitan France as a grid, once loaded. */
+  readonly regionGrid = this.grid.asReadonly();
   readonly loading = computed(() => this.status() === 'loading');
   readonly ready = computed(() => this.status() === 'ready');
   readonly failed = computed(() => this.status() === 'failed');
@@ -51,12 +55,14 @@ export class JourneyStore {
       national: this.api.nationalStations(),
       idf: this.api.idfStations(),
       lines: this.api.idfLines(),
+      regions: this.api.regions(),
     }).subscribe({
-      next: ({ trips, national, idf, lines }) => {
+      next: ({ trips, national, idf, lines, regions }) => {
         this.allTrips.set(trips);
         this.national.set(national);
         this.idf.set(idf);
         this.lines.set(lines);
+        this.grid.set(new RegionGrid(regions));
         this.status.set('ready');
       },
       error: () => this.status.set('failed'),

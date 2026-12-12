@@ -1,6 +1,13 @@
-import { NETWORK_KM, type Network, type Position, type TrainType, type Trip } from '../core/models';
+import {
+  NETWORK_KM,
+  type Network,
+  type Position,
+  type RegionCode,
+  type TrainType,
+  type Trip,
+} from '../core/models';
+import type { RegionGrid } from '../core/region-grid';
 import { distMeters, uniqueKm } from './coverage';
-import { REGIONS, regionOfPoint, type RegionCode } from './regions';
 
 /** A station the passed-stations count looks for along the paths. */
 export interface LocatedStation {
@@ -200,11 +207,14 @@ function extremum(
  *
  * @remarks The unique kilometres of a region or of a train type are counted on the same grid as
  * {@link uniqueKm}: a cell first seen through a region or a type is not counted again there.
+ * The regions come from the region grid served by the API; a point without a region counts for
+ * none, and regions whose network is empty are left out.
  */
 export function computeStatistics(
   trips: readonly Trip[],
   stations: readonly LocatedStation[],
   network: Network,
+  regionGrid: RegionGrid | null,
 ): Statistics {
   const totalTrips = trips.length;
   const cumulativeKm =
@@ -268,17 +278,19 @@ export function computeStatistics(
           typeMeters.set(trip.trainType, (typeMeters.get(trip.trainType) ?? 0) + stepDist);
         }
 
-        const region = regionOfPoint(lonM, latM);
-        tripRegions.add(region);
-        let thisRegionSeen = regionSeen.get(region);
-        if (!thisRegionSeen) {
-          thisRegionSeen = new Set();
-          regionSeen.set(region, thisRegionSeen);
-          regionMeters.set(region, 0);
-        }
-        if (!thisRegionSeen.has(key)) {
-          thisRegionSeen.add(key);
-          regionMeters.set(region, (regionMeters.get(region) ?? 0) + stepDist);
+        const region = regionGrid?.at(lonM, latM) ?? null;
+        if (region !== null) {
+          tripRegions.add(region);
+          let thisRegionSeen = regionSeen.get(region);
+          if (!thisRegionSeen) {
+            thisRegionSeen = new Set();
+            regionSeen.set(region, thisRegionSeen);
+            regionMeters.set(region, 0);
+          }
+          if (!thisRegionSeen.has(key)) {
+            thisRegionSeen.add(key);
+            regionMeters.set(region, (regionMeters.get(region) ?? 0) + stepDist);
+          }
         }
       }
     }
@@ -300,15 +312,18 @@ export function computeStatistics(
     })
     .sort((a, b) => b.km - a.km);
 
-  const byRegion: RegionStat[] = REGIONS.map((region) => {
-    const km = Math.round((regionMeters.get(region.code) ?? 0) / 100) / 10;
-    return {
-      code: region.code,
-      km,
-      pctNetwork: Math.min(100, Math.round((km / region.networkKm) * 1000) / 10),
-      trips: regionTrips.get(region.code) ?? 0,
-    };
-  }).sort((a, b) => b.km - a.km);
+  const byRegion: RegionStat[] = (regionGrid?.regions ?? [])
+    .filter((region) => region.networkKm > 0)
+    .map((region) => {
+      const km = Math.round((regionMeters.get(region.code) ?? 0) / 100) / 10;
+      return {
+        code: region.code,
+        km,
+        pctNetwork: Math.min(100, Math.round((km / region.networkKm) * 1000) / 10),
+        trips: regionTrips.get(region.code) ?? 0,
+      };
+    })
+    .sort((a, b) => b.km - a.km);
 
   const byLine: LineStat[] = [...lineKm.entries()]
     .map(([lineCode, kmRaw]) => {

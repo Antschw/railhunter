@@ -29,6 +29,14 @@ describe('RailhunterApi', () => {
     call.flush({});
   });
 
+  it('reads the regions of the network as a grid', () => {
+    api.regions().subscribe();
+
+    const call = http.expectOne('/api/apps/railhunter/network/regions');
+    expect(call.request.method).toBe('GET');
+    call.flush({});
+  });
+
   it('reads the tracks of a network under its lower-case name', () => {
     api.tracks('IDF').subscribe();
 
