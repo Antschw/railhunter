@@ -179,7 +179,6 @@ export class StationField<T extends SearchableStation> {
         event.preventDefault();
         event.stopPropagation();
         this.close();
-        this.query.set(this.value()?.name ?? '');
         break;
       case 'Tab':
         this.close();
@@ -189,7 +188,6 @@ export class StationField<T extends SearchableStation> {
 
   protected select(station: T): void {
     this.value.set(station);
-    this.query.set(station.name);
     this.active.set(0);
     this.close();
   }
@@ -205,7 +203,9 @@ export class StationField<T extends SearchableStation> {
     if (!this.host.nativeElement.contains(event.target as Node)) this.close();
   }
 
+  /** Closes the list and shows the chosen station again: what is read is always what will be saved. */
   private close(): void {
     this.open.set(false);
+    this.query.set(this.value()?.name ?? '');
   }
 }

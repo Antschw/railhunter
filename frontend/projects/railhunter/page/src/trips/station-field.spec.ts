@@ -131,6 +131,18 @@ describe('StationField', () => {
     expect(input().value).toBe('Paris Gare de Lyon');
   });
 
+  it('shows the chosen station again when the field is left with another text', () => {
+    fixture.componentInstance.value.set(STATIONS[0]);
+    fixture.detectChanges();
+
+    type('xyz');
+    document.body.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+    fixture.detectChanges();
+
+    expect(input().getAttribute('aria-expanded')).toBe('false');
+    expect(input().value).toBe('Paris Gare de Lyon');
+  });
+
   it('closes the list on the first Escape without reaching the dialog', () => {
     const hostFixture = TestBed.createComponent(EscapeHost);
     hostFixture.detectChanges();
