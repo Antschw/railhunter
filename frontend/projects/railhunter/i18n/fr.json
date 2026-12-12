@@ -1,7 +1,46 @@
 {
   "title": "RailHunter",
-  "greeting": "Bonjour {{name}}",
-  "anonymous": "Bonjour voyageur",
-  "ping": "Interroger le backend",
-  "version": "Version du backend : {{version}}"
+  "loading": "Chargement de vos trajets…",
+  "loadFailed": "Impossible de charger vos trajets.",
+  "loadFailedHint": "Vérifiez votre connexion, puis réessayez.",
+  "retry": "Réessayer",
+  "views": {
+    "label": "Vues",
+    "map": "Carte",
+    "trips": "Trajets",
+    "stats": "Statistiques",
+    "achievements": "Succès",
+    "leaderboard": "Classement"
+  },
+  "networks": {
+    "label": "Réseau",
+    "NATIONAL": "National",
+    "IDF": "Île-de-France"
+  },
+  "trainTypes": {
+    "TGV": "TGV",
+    "TER": "TER",
+    "NIGHT_TRAIN": "Train de nuit",
+    "INTERCITES": "Intercités",
+    "METRO": "Métro",
+    "RER": "RER",
+    "TRANSILIEN": "Transilien",
+    "TRAMWAY": "Tramway"
+  },
+  "errors": {
+    "TRIP_NOT_FOUND": "Ce trajet n’existe plus.",
+    "TRAVELLER_NOT_FOUND": "Ce voyageur n’a aucun trajet à comparer.",
+    "STATION_NOT_FOUND": "Cette gare n’existe pas sur ce réseau.",
+    "SAME_STATION": "Le départ et l’arrivée doivent être différents.",
+    "TRAIN_TYPE_MISMATCH": "Ce type de train ne circule pas sur ce réseau.",
+    "NO_DIRECT_SERVICE": "Aucun train direct de ce type ne relie ces deux gares.",
+    "LINE_MISMATCH": "Cette ligne ne dessert pas les deux stations.",
+    "NO_ROUTE": "Aucun itinéraire ne relie ces deux gares.",
+    "UNKNOWN": "Une erreur est survenue. Réessayez."
+  },
+  "map": {},
+  "trips": {},
+  "stats": {},
+  "achievements": {},
+  "leaderboard": {}
 }

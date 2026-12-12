@@ -1,26 +1,43 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { PingResponse, RailhunterApi } from './railhunter-api';
+import { RailhunterApi } from './railhunter-api';
 
 describe('RailhunterApi', () => {
-  it('sends a GET to the railhunter ping endpoint and returns the typed response', () => {
+  let api: RailhunterApi;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [provideHttpClient(), provideHttpClientTesting()],
     });
-    const api = TestBed.inject(RailhunterApi);
-    const http = TestBed.inject(HttpTestingController);
+    api = TestBed.inject(RailhunterApi);
+    http = TestBed.inject(HttpTestingController);
+  });
 
-    let result: PingResponse | undefined;
-    api.ping().subscribe((response) => (result = response));
+  afterEach(() => http.verify());
 
-    const req = http.expectOne('/api/apps/railhunter/ping');
-    expect(req.request.method).toBe('GET');
-    req.flush({ userId: 'user-1', version: '0.1.0' });
+  it('replaces a journey with a PUT on its identifier', () => {
+    const request = { network: 'NATIONAL', fromId: 'a', toId: 'b', trainType: 'TER' } as const;
+    api.updateTrip('trip-1', request).subscribe();
 
-    expect(result).toEqual({ userId: 'user-1', version: '0.1.0' });
-    http.verify();
+    const call = http.expectOne('/api/apps/railhunter/trips/trip-1');
+    expect(call.request.method).toBe('PUT');
+    expect(call.request.body).toEqual(request);
+    call.flush({});
+  });
+
+  it('reads the tracks of a network under its lower-case name', () => {
+    api.tracks('IDF').subscribe();
+
+    http.expectOne('/api/apps/railhunter/network/idf/tracks').flush({ features: [] });
+  });
+
+  it('asks for the leaderboard of one network', () => {
+    api.leaderboard('IDF').subscribe();
+
+    http.expectOne('/api/apps/railhunter/leaderboard?network=IDF').flush({});
   });
 });

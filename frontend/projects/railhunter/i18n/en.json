@@ -1,7 +1,46 @@
 {
   "title": "RailHunter",
-  "greeting": "Hello {{name}}",
-  "anonymous": "Hello traveller",
-  "ping": "Ping the backend",
-  "version": "Backend version: {{version}}"
+  "loading": "Loading your journeys…",
+  "loadFailed": "Your journeys could not be loaded.",
+  "loadFailedHint": "Check your connection, then try again.",
+  "retry": "Try again",
+  "views": {
+    "label": "Views",
+    "map": "Map",
+    "trips": "Journeys",
+    "stats": "Statistics",
+    "achievements": "Achievements",
+    "leaderboard": "Leaderboard"
+  },
+  "networks": {
+    "label": "Network",
+    "NATIONAL": "National",
+    "IDF": "Île-de-France"
+  },
+  "trainTypes": {
+    "TGV": "High-speed (TGV)",
+    "TER": "Regional (TER)",
+    "NIGHT_TRAIN": "Night train",
+    "INTERCITES": "Intercités",
+    "METRO": "Metro",
+    "RER": "RER",
+    "TRANSILIEN": "Transilien",
+    "TRAMWAY": "Tramway"
+  },
+  "errors": {
+    "TRIP_NOT_FOUND": "This journey no longer exists.",
+    "TRAVELLER_NOT_FOUND": "This traveller has no journey to compare.",
+    "STATION_NOT_FOUND": "This station does not exist on this network.",
+    "SAME_STATION": "Departure and arrival must be different.",
+    "TRAIN_TYPE_MISMATCH": "This kind of train does not run on this network.",
+    "NO_DIRECT_SERVICE": "No direct train of this kind links these two stations.",
+    "LINE_MISMATCH": "This line does not serve both stations.",
+    "NO_ROUTE": "No route links these two stations.",
+    "UNKNOWN": "Something went wrong. Try again."
+  },
+  "map": {},
+  "trips": {},
+  "stats": {},
+  "achievements": {},
+  "leaderboard": {}
 }
