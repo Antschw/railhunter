@@ -22,13 +22,12 @@ authentication, roles, the dashboard and the application shell; RailHunter provi
 
 | Phase | Status | What it means for you |
 |:--|:--|:--|
-| 0. Legacy prototype | **current** | The code at the root (`app/`, `components/`, `lib/`, `scripts/`) is a Next.js 16 / React 19 prototype with its own authentication and SQLite database. It is a **read-only functional reference**. |
-| 1. Host prerequisites | **blocking, not done** | The hub must publish its contracts first (section 3). Until the maintainer announces the published versions here, **do not start the conversion**: no `backend/`, no `frontend/` scaffolding, no new dependency. |
-| 2. Conversion | not started | Build `backend/` and `frontend/` following sections 2 to 9. |
+| 0. Legacy prototype | done | The code at the root (`app/`, `components/`, `lib/`, `scripts/`) is a Next.js 16 / React 19 prototype with its own authentication and SQLite database. It is a **read-only functional reference**. |
+| 1. Host prerequisites | done | The hub publishes its contracts (section 3). |
+| 2. Conversion | **current** | Build `backend/` and `frontend/` following sections 2 to 9. |
 | 3. Legacy removal | not started | Delete the Next.js prototype once the converted application covers its features. |
 
-During phase 0, allowed changes are limited to documentation, these rules, and bug fixes the maintainer explicitly
-asks for in the prototype. **Never add features to the prototype**: they would have to be rewritten.
+**Never change the prototype**: it is the reference the conversion is compared with, and it will be deleted.
 
 The Next.js tooling rewrites a block into this file when `next dev` runs. If a block marked
 `BEGIN:nextjs-agent-rules` appears here, discard that change: it does not apply to this project.
@@ -95,9 +94,8 @@ never import it by path, never reimplement a hub service locally "for now".
 - RailHunter publishes two artefacts with **the same version**, from the same tag:
   - `fr.schwager:railhunter` (Maven jar, Jandex-indexed): the backend module.
   - `@antschw/railhunter` (Angular library): the frontend, its Transloco files under `i18n/`, and its static assets.
-- The hub pulls both in one grouped Renovate PR, merged automatically for minor and patch versions when its CI passes.
-  Therefore **semantic versioning is a contract** (section 9): a breaking change shipped as a minor version breaks
-  production.
+- The hub pulls both in one grouped Renovate PR, merged automatically for a MINOR step when its CI passes.
+  Therefore **the version is a contract** (section 9): a breaking change shipped as a MINOR step breaks production.
 
 Reserved identifiers, fixed by the hub and never to be changed:
 
@@ -239,12 +237,11 @@ scripts/                 data preparation tools (Node), not shipped
   change carries `!` and a `BREAKING CHANGE:` footer.
 - Never mention an AI as author or co-author of a commit.
 - Work on a branch and merge through a pull request; `main` is always releasable.
-- Semantic versioning, shared by both artefacts:
-  - **major**: incompatible change for the hub or the user (removed or changed REST route or payload, Flyway change
-    that is not purely additive, new required `module-api` or `schwager-ui` major, renamed export).
-  - **minor**: new feature, additive migration, new optional field.
-  - **patch**: fix without contract change.
-- A release is a tag `vX.Y.Z` on `main`; the release workflow builds, tests and publishes both artefacts with that
+- Calendar versions `YEAR.MAJOR.MINOR` (`2026.1.0`), shared by both artefacts:
+  - **MAJOR**: incompatible change for the hub or the user (removed or changed REST route or payload, Flyway change
+    that is not purely additive, renamed export).
+  - **MINOR**: anything compatible.
+- A release is a bare tag such as `2026.1.0` on `main`; the release workflow publishes both artefacts with that
   version. Never publish by hand, never republish an existing version.
 - Files governing agents and CI (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.agents/`, `.github/`) are owned by the hub
   maintainer (`.github/CODEOWNERS`): change them only through a pull request that explains why.
