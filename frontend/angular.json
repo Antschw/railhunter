@@ -6,7 +6,7 @@
     "railhunter": {
       "projectType": "library",
       "root": "projects/railhunter",
-      "sourceRoot": "projects/railhunter/src",
+      "sourceRoot": "projects/railhunter",
       "prefix": "rh",
       "architect": {
         "build": {
