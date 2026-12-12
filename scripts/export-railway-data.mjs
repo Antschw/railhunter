@@ -10,7 +10,7 @@ import { DIRECT_SERVICES } from '../lib/catalog.ts';
 import { IDF_LINES } from '../lib/idf-catalog.ts';
 import { computeRoute, getGraph } from '../lib/rail.ts';
 import { computeIdfRoute } from '../lib/rail-idf.ts';
-import { findStation } from '../lib/railgraph.ts';
+import { dist, findStation } from '../lib/railgraph.ts';
 
 const RESOURCES = 'backend/src/main/resources/railhunter/data';
 const TEST_RESOURCES = 'backend/src/test/resources/railhunter';
@@ -125,6 +125,7 @@ writeFileSync(`${RESOURCES}/idf-network.geojson`, readFileSync('public/data/netw
 // ---- Reference routes, picked deterministically ----
 const publishedIds = new Set(published.map((s) => s.id));
 const reference = { national: [], idf: [] };
+const picked = [];
 for (const label of NATIONAL_LABELS) {
   const byService = new Map();
   for (const s of stations) {
@@ -139,16 +140,35 @@ for (const label of NATIONAL_LABELS) {
     const ids = services[(i * 7) % services.length];
     const from = ids[(i * 5) % ids.length];
     const to = ids[(i * 5 + 1 + ((i * 3) % (ids.length - 1))) % ids.length];
-    const route = await computeRoute(from, to, label);
-    reference.national.push({
-      fromId: from,
-      toId: to,
-      trainType: TRAIN_TYPES[label],
-      distanceKm: route.distanceKm,
-      points: route.path.length,
-      ...(i < 5 ? { path: route.path } : {}),
-    });
+    const { distanceKm } = await computeRoute(from, to, label);
+    picked.push({ from, to, label, distanceKm, withPath: i < 5 });
   }
+}
+// The distances come from the original graph; the paths from the graph as exported, whose coordinates are
+// rounded, so that a reader of the export can be held to the exact same path.
+for (const coord of graph.coords) {
+  coord[0] = Math.round(coord[0] * 1e7) / 1e7;
+  coord[1] = Math.round(coord[1] * 1e7) / 1e7;
+}
+graph.adj.forEach((edges, node) => {
+  for (const edge of edges) {
+    edge.w =
+      edge.kind === 'station'
+        ? Math.round(edge.w * 100) / 100
+        : dist(graph.coords[node], graph.coords[edge.to]);
+  }
+});
+for (const { from, to, label, distanceKm, withPath } of picked) {
+  const route = await computeRoute(from, to, label);
+  if (Math.abs(route.distanceKm - distanceKm) > 0.1) throw new Error(`${from} to ${to}: distance changed`);
+  reference.national.push({
+    fromId: from,
+    toId: to,
+    trainType: TRAIN_TYPES[label],
+    distanceKm,
+    points: route.path.length,
+    ...(withPath ? { path: route.path } : {}),
+  });
 }
 for (const line of IDF_LINES) {
   const ids = idfStations.filter((s) => s.lines.includes(line.code)).map((s) => s.id);
