@@ -1,88 +1,72 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { provideHostTesting, provideTranslocoTesting } from '@antschw/schwager-app-api/testing';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 
+import en from '../../i18n/en.json';
+import fr from '../../i18n/fr.json';
+import { regionGridFixture } from './core/trip-fixtures';
 import { RailhunterPage } from './railhunter-page';
 
-const SCOPE_LANGS = {
-  'railhunter/en': {
-    title: 'RailHunter',
-    greeting: 'Hello {{name}}',
-    anonymous: 'Hello traveller',
-    ping: 'Ping the backend',
-    version: 'Backend version: {{version}}',
-  },
-  'railhunter/fr': {
-    title: 'RailHunter',
-    greeting: 'Bonjour {{name}}',
-    anonymous: 'Bonjour voyageur',
-    ping: 'Interroger le backend',
-    version: 'Version du backend : {{version}}',
-  },
-};
-
-interface TestUser {
-  readonly id: string;
-  readonly firstName: string | null;
-  readonly lastName: string | null;
-  readonly displayName: string;
-}
-
-function createFixture(user: TestUser | null): ComponentFixture<RailhunterPage> {
-  TestBed.configureTestingModule({
-    imports: [RailhunterPage],
-    providers: [
-      provideHostTesting({ session: { currentUser: signal(user).asReadonly() } }),
-      provideTranslocoTesting(SCOPE_LANGS),
-      provideHttpClient(),
-      provideHttpClientTesting(),
-    ],
-  });
-  const fixture = TestBed.createComponent(RailhunterPage);
-  fixture.detectChanges();
-  return fixture;
-}
+const BASE = '/api/apps/railhunter';
 
 describe('RailhunterPage', () => {
-  it('greets the current user with their display name', () => {
-    const fixture = createFixture({
-      id: 'user-1',
-      firstName: 'Antoine',
-      lastName: null,
-      displayName: 'Antoine',
-    });
+  let http: HttpTestingController;
 
-    expect(fixture.nativeElement.textContent as string).toContain('Hello Antoine');
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([{ path: 'apps/railhunter', component: RailhunterPage }]),
+        provideHostTesting({}),
+        provideTranslocoTesting({ 'railhunter/en': en, 'railhunter/fr': fr }),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
   });
 
-  it('falls back to the anonymous greeting when no user is signed in', () => {
-    const fixture = createFixture(null);
+  async function open(url: string): Promise<ComponentFixture<unknown>> {
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(url);
+    return harness.fixture;
+  }
 
-    expect(fixture.nativeElement.textContent as string).toContain('Hello traveller');
-  });
+  function answer(): void {
+    for (const path of ['trips', 'network/national/stations', 'network/idf/stations'])
+      http.expectOne(`${BASE}/${path}`).flush([]);
+    http.expectOne(`${BASE}/network/idf/lines`).flush([]);
+    http.expectOne(`${BASE}/network/regions`).flush(regionGridFixture());
+  }
 
-  it('calls the ping endpoint and shows the returned version when the button is pressed', () => {
-    const fixture = createFixture({
-      id: 'user-1',
-      firstName: 'Antoine',
-      lastName: null,
-      displayName: 'Antoine',
-    });
-    const http = TestBed.inject(HttpTestingController);
+  it('opens the view named in the address once everything is loaded', async () => {
+    const fixture = await open('/apps/railhunter?view=stats');
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelector('sw-spinner')).not.toBeNull();
 
-    const button = fixture.nativeElement.querySelector('sw-button button') as HTMLButtonElement;
-    button.click();
+    answer();
     fixture.detectChanges();
 
-    const req = http.expectOne('/api/apps/railhunter/ping');
-    expect(req.request.method).toBe('GET');
-    req.flush({ userId: 'user-1', version: '1.2.3' });
-    fixture.detectChanges();
-
-    expect(fixture.nativeElement.textContent as string).toContain('Backend version: 1.2.3');
+    expect(page.querySelector('rh-stats-view')).not.toBeNull();
     http.verify();
+  });
+
+  it('falls back to the map for an unknown view', async () => {
+    const fixture = await open('/apps/railhunter?view=nowhere');
+    answer();
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('rh-map-view')).not.toBeNull();
+  });
+
+  it('offers to try again when loading fails', async () => {
+    const fixture = await open('/apps/railhunter');
+    http.expectOne(`${BASE}/trips`).flush('', { status: 500, statusText: 'Error' });
+    fixture.detectChanges();
+
+    expect((fixture.nativeElement as HTMLElement).textContent).toContain('Try again');
   });
 });

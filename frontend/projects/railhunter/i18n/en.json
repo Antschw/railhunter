@@ -1,7 +1,243 @@
 {
   "title": "RailHunter",
-  "greeting": "Hello {{name}}",
-  "anonymous": "Hello traveller",
-  "ping": "Ping the backend",
-  "version": "Backend version: {{version}}"
+  "loading": "Loading your journeys…",
+  "loadFailed": "Your journeys could not be loaded.",
+  "loadFailedHint": "Check your connection, then try again.",
+  "retry": "Try again",
+  "views": {
+    "label": "Views",
+    "map": "Map",
+    "trips": "Journeys",
+    "stats": "Statistics",
+    "achievements": "Achievements",
+    "leaderboard": "Leaderboard"
+  },
+  "networks": {
+    "label": "Network",
+    "NATIONAL": "National",
+    "IDF": "Île-de-France"
+  },
+  "trainTypes": {
+    "TGV": "High-speed (TGV)",
+    "TER": "Regional (TER)",
+    "NIGHT_TRAIN": "Night train",
+    "INTERCITES": "Intercités",
+    "METRO": "Metro",
+    "RER": "RER",
+    "TRANSILIEN": "Transilien",
+    "TRAMWAY": "Tramway"
+  },
+  "errors": {
+    "TRIP_NOT_FOUND": "This journey no longer exists.",
+    "TRAVELLER_NOT_FOUND": "This traveller has no journey to compare.",
+    "STATION_NOT_FOUND": "This station does not exist on this network.",
+    "SAME_STATION": "Departure and arrival must be different.",
+    "TRAIN_TYPE_MISMATCH": "This kind of train does not run on this network.",
+    "NO_DIRECT_SERVICE": "No direct train of this kind links these two stations.",
+    "LINE_MISMATCH": "This line does not serve both stations.",
+    "NO_ROUTE": "No route links these two stations.",
+    "UNKNOWN": "Something went wrong. Try again."
+  },
+  "map": {
+    "label": "Map of your journeys",
+    "loading": "Loading the map…",
+    "unavailable": "The map cannot be displayed.",
+    "unavailableHint": "Your browser or device cannot draw the map. The other views still work.",
+    "selected": "Selected journey",
+    "summary": "Your journeys",
+    "close": "Close the journey",
+    "add": "Add a journey",
+    "legend": "Train types",
+    "journeys": "Journeys",
+    "distance": "Distance",
+    "from": "From",
+    "to": "To",
+    "date": "Date",
+    "undated": "Unknown",
+    "type": "Type"
+  },
+  "trips": {
+    "title": "Journeys",
+    "summaryZero": "0 journeys · {{ distance }}",
+    "summaryOne": "1 journey · {{ distance }}",
+    "summaryMany": "{{ count }} journeys · {{ distance }}",
+    "add": "Add a journey",
+    "searchLabel": "Station",
+    "searchPlaceholder": "Search by station name…",
+    "filterType": "Train type",
+    "allTypes": "All types",
+    "sortBy": "Sort by",
+    "sortDate": "Date",
+    "sortDistance": "Distance",
+    "sortName": "Station name",
+    "emptyTitle": "No journey recorded yet",
+    "emptyMessage": "Record your first train journey on this network to see it here and on the map.",
+    "noMatchTitle": "No matching journey",
+    "noMatchMessage": "No journey matches your current search or train type filter.",
+    "clearFilters": "Clear filters",
+    "deleteTitle": "Delete this journey?",
+    "deleteMessage": "The journey from {{ from }} to {{ to }} will be permanently removed.",
+    "confirmDelete": "Delete",
+    "undated": "Undated",
+    "showOnMap": "Show on map",
+    "editAction": "Edit journey from {{ from }} to {{ to }}",
+    "deleteAction": "Delete journey from {{ from }} to {{ to }}",
+    "stationPlaceholder": "Search for a station…",
+    "clearStation": "Clear station",
+    "noStationFound": "No matching station",
+    "createTitle": "Add a journey",
+    "editTitle": "Edit journey",
+    "trainType": "Train type",
+    "mode": "Transport mode",
+    "line": "Line",
+    "departure": "Departure station",
+    "arrival": "Arrival station",
+    "arrivalChooseDepartureFirst": "Choose a departure station first…",
+    "chooseLineFirst": "Choose a line first…",
+    "swapStations": "Swap departure and arrival",
+    "date": "Journey date (optional)",
+    "cancel": "Cancel",
+    "create": "Add journey",
+    "save": "Save changes"
+  },
+  "stats": {
+    "emptyTitle": "No journey yet.",
+    "emptyMessage": "Your statistics appear as soon as you record your first journey.",
+    "emptyAction": "Record a journey",
+    "figures": {
+      "label": "Key figures",
+      "uniqueKm": "Unique kilometres",
+      "networkShare": "Share of the network",
+      "totalKm": "Total distance",
+      "journeys": "Journeys",
+      "stations": "Stations passed"
+    },
+    "sections": {
+      "byType": "By train type",
+      "byRegion": "Coverage by region",
+      "byLine": "By line",
+      "perYear": "Journeys per year",
+      "perMonth": "Journeys per month in {{year}}",
+      "records": "Records"
+    },
+    "chartSeries": "Journeys",
+    "yearChartAria": "Number of journeys per year",
+    "monthChartAria": "Number of journeys per month over the latest year",
+    "tripsOne": "1 journey",
+    "tripsOther": "{{count}} journeys",
+    "recordsLongest": "Longest journey",
+    "recordsShortest": "Shortest journey",
+    "recordRow": "{{from}} → {{to}} · {{km}}",
+    "lineUnknown": "Unknown line",
+    "regions": {
+      "ARA": "Auvergne-Rhône-Alpes",
+      "BFC": "Bourgogne-Franche-Comté",
+      "BRE": "Brittany",
+      "CVL": "Centre-Val de Loire",
+      "GES": "Grand Est",
+      "HDF": "Hauts-de-France",
+      "IDF": "Île-de-France",
+      "NOR": "Normandy",
+      "NAQ": "Nouvelle-Aquitaine",
+      "OCC": "Occitania",
+      "PDL": "Pays de la Loire",
+      "PAC": "Provence-Alpes-Côte d’Azur",
+      "COR": "Corsica"
+    }
+  },
+  "achievements": {
+    "summary": "{{unlocked}} of {{total}} unlocked",
+    "unlocked": "Unlocked",
+    "filterLabel": "Filter achievements",
+    "filters": {
+      "all": "All",
+      "unlocked": "Unlocked",
+      "locked": "Locked"
+    },
+    "items": {
+      "voyageur": {
+        "title": "Traveller",
+        "description": "Cover more than 1,000 km of unique railway lines by train."
+      },
+      "grand-voyageur": {
+        "title": "Great traveller",
+        "description": "Cover more than 3,000 km of unique railway lines by train."
+      },
+      "explorateur": {
+        "title": "Explorer",
+        "description": "Cover more than 10% of the national railway network."
+      },
+      "christophe-colomb": {
+        "title": "The Christopher Columbus of the rails",
+        "description": "Cover more than 75% of the whole railway network."
+      },
+      "noctambule": {
+        "title": "Night owl",
+        "description": "Take at least one night train journey."
+      },
+      "francilien": {
+        "title": "Île-de-France local",
+        "description": "Take at least one journey on the Île-de-France network."
+      },
+      "presque-breton": {
+        "title": "Almost Breton",
+        "description": "Take at least one journey in the Brittany region."
+      },
+      "hop-la": {
+        "title": "Hop là!",
+        "description": "Take at least one journey in the Grand Est region."
+      },
+      "franchouillard": {
+        "title": "Regional regular",
+        "description": "Take at least one TER journey on the regional lines."
+      },
+      "connaisseur": {
+        "title": "Connoisseur",
+        "description": "Have a station in your list among the bottom 10% least busy (2,196 passengers/year or fewer)."
+      },
+      "eclectique": {
+        "title": "Eclectic",
+        "description": "Take at least one journey in every administrative region of metropolitan France."
+      },
+      "enfant-du-monde": {
+        "title": "Child of the world",
+        "description": "Take at least one cross-border international journey."
+      }
+    }
+  },
+  "leaderboard": {
+    "heading": "Leaderboard",
+    "caption": "The ten travellers who covered the most kilometres of the network",
+    "loadFailed": "The leaderboard could not be loaded.",
+    "loadFailedHint": "Check your connection, then try again.",
+    "empty": "No traveller has recorded a journey on this network yet.",
+    "emptyHint": "Add your first journey to appear here.",
+    "you": "You",
+    "yourRank": "Your rank: #{{rank}} of {{travellers}} travellers",
+    "noRank": "You have not recorded any journey on this network yet.",
+    "addJourney": "Add a journey",
+    "columns": {
+      "rank": "Rank",
+      "traveller": "Traveller",
+      "uniqueKm": "Unique km",
+      "coverage": "Coverage",
+      "totalKm": "Total km",
+      "journeys": "Journeys",
+      "regions": "Regions",
+      "lines": "Lines",
+      "favouriteTrain": "Favourite train",
+      "compare": "Compare"
+    },
+    "dialog": {
+      "title": "Comparison with {{name}}",
+      "loading": "Loading the comparison…",
+      "close": "Close",
+      "onlyMe": "Only you",
+      "common": "In common",
+      "onlyThem": "Only them",
+      "overlap": "Mutual overlap: {{percent}}",
+      "regionsCounts": "{{common}} regions in common · {{onlyMe}} only you · {{onlyThem}} only them",
+      "linesCounts": "{{common}} lines in common · {{onlyMe}} only you · {{onlyThem}} only them"
+    }
+  }
 }

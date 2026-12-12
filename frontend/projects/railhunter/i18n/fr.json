@@ -1,7 +1,243 @@
 {
   "title": "RailHunter",
-  "greeting": "Bonjour {{name}}",
-  "anonymous": "Bonjour voyageur",
-  "ping": "Interroger le backend",
-  "version": "Version du backend : {{version}}"
+  "loading": "Chargement de vos trajets…",
+  "loadFailed": "Impossible de charger vos trajets.",
+  "loadFailedHint": "Vérifiez votre connexion, puis réessayez.",
+  "retry": "Réessayer",
+  "views": {
+    "label": "Vues",
+    "map": "Carte",
+    "trips": "Trajets",
+    "stats": "Statistiques",
+    "achievements": "Succès",
+    "leaderboard": "Classement"
+  },
+  "networks": {
+    "label": "Réseau",
+    "NATIONAL": "National",
+    "IDF": "Île-de-France"
+  },
+  "trainTypes": {
+    "TGV": "TGV",
+    "TER": "TER",
+    "NIGHT_TRAIN": "Train de nuit",
+    "INTERCITES": "Intercités",
+    "METRO": "Métro",
+    "RER": "RER",
+    "TRANSILIEN": "Transilien",
+    "TRAMWAY": "Tramway"
+  },
+  "errors": {
+    "TRIP_NOT_FOUND": "Ce trajet n’existe plus.",
+    "TRAVELLER_NOT_FOUND": "Ce voyageur n’a aucun trajet à comparer.",
+    "STATION_NOT_FOUND": "Cette gare n’existe pas sur ce réseau.",
+    "SAME_STATION": "Le départ et l’arrivée doivent être différents.",
+    "TRAIN_TYPE_MISMATCH": "Ce type de train ne circule pas sur ce réseau.",
+    "NO_DIRECT_SERVICE": "Aucun train direct de ce type ne relie ces deux gares.",
+    "LINE_MISMATCH": "Cette ligne ne dessert pas les deux stations.",
+    "NO_ROUTE": "Aucun itinéraire ne relie ces deux gares.",
+    "UNKNOWN": "Une erreur est survenue. Réessayez."
+  },
+  "map": {
+    "label": "Carte de vos trajets",
+    "loading": "Chargement de la carte…",
+    "unavailable": "La carte ne peut pas être affichée.",
+    "unavailableHint": "Votre navigateur ou votre appareil ne peut pas dessiner la carte. Les autres vues restent disponibles.",
+    "selected": "Trajet sélectionné",
+    "summary": "Vos trajets",
+    "close": "Fermer le trajet",
+    "add": "Ajouter un trajet",
+    "legend": "Types de train",
+    "journeys": "Trajets",
+    "distance": "Distance",
+    "from": "De",
+    "to": "À",
+    "date": "Date",
+    "undated": "Inconnue",
+    "type": "Type"
+  },
+  "trips": {
+    "title": "Trajets",
+    "summaryZero": "0 trajet · {{ distance }}",
+    "summaryOne": "1 trajet · {{ distance }}",
+    "summaryMany": "{{ count }} trajets · {{ distance }}",
+    "add": "Ajouter un trajet",
+    "searchLabel": "Gare ou station",
+    "searchPlaceholder": "Rechercher par nom de gare…",
+    "filterType": "Type de train",
+    "allTypes": "Tous les types",
+    "sortBy": "Trier par",
+    "sortDate": "Date",
+    "sortDistance": "Distance",
+    "sortName": "Nom de gare",
+    "emptyTitle": "Aucun trajet enregistré",
+    "emptyMessage": "Enregistrez votre premier trajet sur ce réseau pour l’afficher ici et sur la carte.",
+    "noMatchTitle": "Aucun trajet correspondant",
+    "noMatchMessage": "Aucun trajet ne correspond à votre recherche ou au filtre sélectionné.",
+    "clearFilters": "Réinitialiser les filtres",
+    "deleteTitle": "Supprimer ce trajet ?",
+    "deleteMessage": "Le trajet de {{ from }} à {{ to }} sera définitivement supprimé.",
+    "confirmDelete": "Supprimer",
+    "undated": "Sans date",
+    "showOnMap": "Voir sur la carte",
+    "editAction": "Modifier le trajet de {{ from }} à {{ to }}",
+    "deleteAction": "Supprimer le trajet de {{ from }} à {{ to }}",
+    "stationPlaceholder": "Rechercher une gare…",
+    "clearStation": "Effacer la gare",
+    "noStationFound": "Aucune gare correspondante",
+    "createTitle": "Ajouter un trajet",
+    "editTitle": "Modifier le trajet",
+    "trainType": "Type de train",
+    "mode": "Mode de transport",
+    "line": "Ligne",
+    "departure": "Gare de départ",
+    "arrival": "Gare d’arrivée",
+    "arrivalChooseDepartureFirst": "Choisissez d’abord une gare de départ…",
+    "chooseLineFirst": "Choisissez d’abord une ligne…",
+    "swapStations": "Inverser le départ et l’arrivée",
+    "date": "Date du trajet (facultatif)",
+    "cancel": "Annuler",
+    "create": "Ajouter le trajet",
+    "save": "Enregistrer"
+  },
+  "stats": {
+    "emptyTitle": "Aucun trajet pour l’instant.",
+    "emptyMessage": "Vos statistiques apparaîtront dès que vous aurez enregistré votre premier trajet.",
+    "emptyAction": "Enregistrer un trajet",
+    "figures": {
+      "label": "Chiffres clés",
+      "uniqueKm": "Kilomètres uniques",
+      "networkShare": "Part du réseau",
+      "totalKm": "Distance totale",
+      "journeys": "Trajets",
+      "stations": "Gares traversées"
+    },
+    "sections": {
+      "byType": "Répartition par type de train",
+      "byRegion": "Couverture par région",
+      "byLine": "Répartition par ligne",
+      "perYear": "Trajets par année",
+      "perMonth": "Trajets par mois en {{year}}",
+      "records": "Records"
+    },
+    "chartSeries": "Trajets",
+    "yearChartAria": "Nombre de trajets par année",
+    "monthChartAria": "Nombre de trajets par mois sur la dernière année",
+    "tripsOne": "1 trajet",
+    "tripsOther": "{{count}} trajets",
+    "recordsLongest": "Trajet le plus long",
+    "recordsShortest": "Trajet le plus court",
+    "recordRow": "{{from}} → {{to}} · {{km}}",
+    "lineUnknown": "Ligne inconnue",
+    "regions": {
+      "ARA": "Auvergne-Rhône-Alpes",
+      "BFC": "Bourgogne-Franche-Comté",
+      "BRE": "Bretagne",
+      "CVL": "Centre-Val de Loire",
+      "GES": "Grand Est",
+      "HDF": "Hauts-de-France",
+      "IDF": "Île-de-France",
+      "NOR": "Normandie",
+      "NAQ": "Nouvelle-Aquitaine",
+      "OCC": "Occitanie",
+      "PDL": "Pays de la Loire",
+      "PAC": "Provence-Alpes-Côte d’Azur",
+      "COR": "Corse"
+    }
+  },
+  "achievements": {
+    "summary": "{{unlocked}} succès débloqués sur {{total}}",
+    "unlocked": "Débloqué",
+    "filterLabel": "Filtrer les succès",
+    "filters": {
+      "all": "Tous",
+      "unlocked": "Débloqués",
+      "locked": "Verrouillés"
+    },
+    "items": {
+      "voyageur": {
+        "title": "Voyageur",
+        "description": "Parcourir plus de 1 000 km de lignes uniques en train."
+      },
+      "grand-voyageur": {
+        "title": "Grand voyageur",
+        "description": "Parcourir plus de 3 000 km de lignes uniques en train."
+      },
+      "explorateur": {
+        "title": "Explorateur",
+        "description": "Parcourir plus de 10 % du réseau ferré national."
+      },
+      "christophe-colomb": {
+        "title": "Le Christophe Colomb du rail",
+        "description": "Parcourir plus de 75 % de l’ensemble du réseau ferré."
+      },
+      "noctambule": {
+        "title": "Noctambule",
+        "description": "Effectuer au moins un trajet en train de nuit."
+      },
+      "francilien": {
+        "title": "Francilien",
+        "description": "Effectuer au moins un trajet sur le réseau Île-de-France."
+      },
+      "presque-breton": {
+        "title": "Presque Breton",
+        "description": "Effectuer au moins un trajet dans la région Bretagne."
+      },
+      "hop-la": {
+        "title": "Hop Là !",
+        "description": "Effectuer au moins un trajet dans la région Grand Est."
+      },
+      "franchouillard": {
+        "title": "Franchouillard",
+        "description": "Effectuer au moins un trajet en TER sur les lignes régionales."
+      },
+      "connaisseur": {
+        "title": "Connaisseur",
+        "description": "Avoir dans sa liste une gare du top 10 % des moins fréquentées (2 196 voyageurs/an ou moins)."
+      },
+      "eclectique": {
+        "title": "L’éclectique",
+        "description": "Effectuer au moins un trajet dans chaque région administrative de France métropolitaine."
+      },
+      "enfant-du-monde": {
+        "title": "L’enfant du monde",
+        "description": "Effectuer au moins un trajet international transfrontalier."
+      }
+    }
+  },
+  "leaderboard": {
+    "heading": "Classement",
+    "caption": "Les dix voyageurs ayant parcouru le plus de kilomètres du réseau",
+    "loadFailed": "Impossible de charger le classement.",
+    "loadFailedHint": "Vérifiez votre connexion, puis réessayez.",
+    "empty": "Aucun voyageur n’a encore enregistré de trajet sur ce réseau.",
+    "emptyHint": "Ajoutez votre premier trajet pour apparaître ici.",
+    "you": "Vous",
+    "yourRank": "Votre rang : #{{rank}} sur {{travellers}} voyageurs",
+    "noRank": "Vous n’avez pas encore enregistré de trajet sur ce réseau.",
+    "addJourney": "Ajouter un trajet",
+    "columns": {
+      "rank": "Rang",
+      "traveller": "Voyageur",
+      "uniqueKm": "Km uniques",
+      "coverage": "Couverture",
+      "totalKm": "Km totaux",
+      "journeys": "Trajets",
+      "regions": "Régions",
+      "lines": "Lignes",
+      "favouriteTrain": "Train favori",
+      "compare": "Comparer"
+    },
+    "dialog": {
+      "title": "Comparaison avec {{name}}",
+      "loading": "Chargement de la comparaison…",
+      "close": "Fermer",
+      "onlyMe": "Seulement vous",
+      "common": "En commun",
+      "onlyThem": "Seulement eux",
+      "overlap": "Chevauchement mutuel : {{percent}}",
+      "regionsCounts": "{{common}} régions en commun · {{onlyMe}} seulement vous · {{onlyThem}} seulement eux",
+      "linesCounts": "{{common}} lignes en commun · {{onlyMe}} seulement vous · {{onlyThem}} seulement eux"
+    }
+  }
 }
