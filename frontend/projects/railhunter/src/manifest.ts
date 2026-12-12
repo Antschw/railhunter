@@ -7,5 +7,6 @@ export const RAILHUNTER_MANIFEST: AppManifest = {
   // Relative to the railhunter scope: the host translates it with the application code as scope.
   titleKey: 'title',
   layout: 'immersive',
-  loadComponent: () => import('./railhunter-page').then((m) => m.RailhunterPage),
+  // Another entry point, so that the page stays out of the host's initial bundle.
+  loadComponent: () => import('@antschw/railhunter/page').then((m) => m.RailhunterPage),
 };

@@ -4,5 +4,5 @@
     "outDir": "../../dist/out-tsc/spec",
     "types": ["vitest"]
   },
-  "include": ["src/**/*.ts"]
+  "include": ["src/**/*.ts", "page/src/**/*.ts"]
 }

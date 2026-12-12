@@ -4,6 +4,6 @@
     "outDir": "../../dist/out-tsc/lib",
     "types": []
   },
-  "include": ["src/**/*.ts"],
-  "exclude": ["src/**/*.spec.ts"]
+  "include": ["src/**/*.ts", "page/src/**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
 }

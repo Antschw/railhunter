@@ -74,3 +74,7 @@ jobs:
 
       - name: Build library
         run: npx ng build railhunter
+
+      # Catches a build that npm would refuse to publish, before any tag is set.
+      - name: Check that the library can be published
+        run: npm publish ./dist/railhunter --dry-run
