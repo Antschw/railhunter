@@ -1,5 +1,5 @@
 import { NETWORK_KM, type Network, type Position, type TrainType, type Trip } from '../core/models';
-import { uniqueKm } from './coverage';
+import { distMeters, uniqueKm } from './coverage';
 import { REGIONS, regionOfPoint, type RegionCode } from './regions';
 
 /** A station the passed-stations count looks for along the paths. */
@@ -75,16 +75,6 @@ export interface Statistics {
   readonly perMonth: readonly PeriodCount[];
   /** Dated journeys per year, oldest first. */
   readonly perYear: readonly PeriodCount[];
-}
-
-function distMeters(a: Position, b: Position): number {
-  const R = 6371000;
-  const rad = (d: number) => (d * Math.PI) / 180;
-  const dLat = rad(b[1] - a[1]);
-  const dLon = rad(b[0] - a[0]);
-  const s =
-    Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[1])) * Math.cos(rad(b[1])) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(s));
 }
 
 /** Distance from a point to a segment, in metres, in a local equirectangular frame. */
@@ -193,7 +183,10 @@ function countByPeriod(trips: readonly Trip[], unit: 'month' | 'year'): readonly
     .sort((a, b) => a.key.localeCompare(b.key));
 }
 
-function extremum(trips: readonly Trip[], pick: (a: Trip, b: Trip) => boolean): JourneyExtremum | null {
+function extremum(
+  trips: readonly Trip[],
+  pick: (a: Trip, b: Trip) => boolean,
+): JourneyExtremum | null {
   let chosen: Trip | null = null;
   for (const trip of trips) {
     if (!chosen || pick(trip, chosen)) chosen = trip;
@@ -214,7 +207,8 @@ export function computeStatistics(
   network: Network,
 ): Statistics {
   const totalTrips = trips.length;
-  const cumulativeKm = Math.round(trips.reduce((sum, trip) => sum + (trip.distanceKm || 0), 0) * 10) / 10;
+  const cumulativeKm =
+    Math.round(trips.reduce((sum, trip) => sum + (trip.distanceKm || 0), 0) * 10) / 10;
   const unique = uniqueKm(trips, network);
   const networkPct = Math.min(100, Math.round((unique / NETWORK_KM[network]) * 1000) / 10);
 

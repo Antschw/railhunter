@@ -101,8 +101,16 @@ describe('computeStatistics', () => {
   });
 
   it('finds the longest and the shortest journey', () => {
-    expect(stats.longest).toEqual({ fromName: 'Lille Flandres', toName: 'Amiens', distanceKm: 900 });
-    expect(stats.shortest).toEqual({ fromName: 'Lille Flandres', toName: 'Arras', distanceKm: 45.2 });
+    expect(stats.longest).toEqual({
+      fromName: 'Lille Flandres',
+      toName: 'Amiens',
+      distanceKm: 900,
+    });
+    expect(stats.shortest).toEqual({
+      fromName: 'Lille Flandres',
+      toName: 'Arras',
+      distanceKm: 45.2,
+    });
   });
 
   it('splits by train type with the unique kilometres of each', () => {
@@ -137,9 +145,30 @@ describe('computeStatistics', () => {
   it('splits the Ile-de-France network by line', () => {
     const idf = computeStatistics(
       [
-        trip({ id: 'a', network: 'IDF', trainType: 'RER', lineCode: 'RER A', distanceKm: 40, path: [] }),
-        trip({ id: 'b', network: 'IDF', trainType: 'METRO', lineCode: 'M1', distanceKm: 10, path: [] }),
-        trip({ id: 'c', network: 'IDF', trainType: 'METRO', lineCode: 'M1', distanceKm: 10, path: [] }),
+        trip({
+          id: 'a',
+          network: 'IDF',
+          trainType: 'RER',
+          lineCode: 'RER A',
+          distanceKm: 40,
+          path: [],
+        }),
+        trip({
+          id: 'b',
+          network: 'IDF',
+          trainType: 'METRO',
+          lineCode: 'M1',
+          distanceKm: 10,
+          path: [],
+        }),
+        trip({
+          id: 'c',
+          network: 'IDF',
+          trainType: 'METRO',
+          lineCode: 'M1',
+          distanceKm: 10,
+          path: [],
+        }),
       ],
       [],
       'IDF',
@@ -186,7 +215,16 @@ describe('computePassedStations', () => {
   it('ignores a station farther than 350 m from every segment', () => {
     const far: NationalStation = { ...ARRAS, id: 'station-far', lon: 2.78, lat: 50.6 };
     const passed = computePassedStations(
-      [trip({ fromId: 'station-a', toId: 'station-b', path: [[3.07, 50.63], [2.3, 49.89]] })],
+      [
+        trip({
+          fromId: 'station-a',
+          toId: 'station-b',
+          path: [
+            [3.07, 50.63],
+            [2.3, 49.89],
+          ],
+        }),
+      ],
       [LILLE, AMIENS, far],
     );
     expect(passed.passedCount).toBe(2);

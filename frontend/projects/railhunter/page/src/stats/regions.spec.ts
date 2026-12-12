@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 
-import { METROPOLITAN_REGIONS, REGIONS, isInternationalStation, regionOfPoint, regionOfStation } from './regions';
+import {
+  METROPOLITAN_REGIONS,
+  REGIONS,
+  isInternationalStation,
+  regionOfPoint,
+  regionOfStation,
+} from './regions';
 
 describe('regions', () => {
   it('lists the thirteen regions with a positive network length each', () => {
@@ -33,7 +39,7 @@ describe('regions', () => {
   it('finds the region of a station from its name, then its coordinates', () => {
     expect(regionOfStation('Rennes')).toBe('BRE');
     expect(regionOfStation('Strasbourg-Ville')).toBe('GES');
-    expect(regionOfStation('Gare de Lyon', 2.37, 48.84)).toBe('IDF');
+    expect(regionOfStation('Gare du Nord', 2.37, 48.84)).toBe('IDF'); // no city keyword: coordinates decide
     expect(regionOfStation('Nowhere', 2.35, 48.85)).toBe('IDF'); // coordinate fallback
   });
 

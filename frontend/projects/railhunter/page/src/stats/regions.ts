@@ -38,7 +38,9 @@ export const REGIONS: readonly Region[] = [
 ];
 
 /** The twelve metropolitan regions, without Corsica. */
-export const METROPOLITAN_REGIONS: readonly Region[] = REGIONS.filter((region) => region.code !== 'COR');
+export const METROPOLITAN_REGIONS: readonly Region[] = REGIONS.filter(
+  (region) => region.code !== 'COR',
+);
 
 /** The network length of one region. */
 export function regionByCode(code: RegionCode): Region {
@@ -104,14 +106,33 @@ export function regionOfPoint(lon: number, lat: number): RegionCode {
 
 const CITY_REGIONS: readonly (readonly [string[], RegionCode])[] = [
   [
-    ['rennes', 'brest', 'quimper', 'saint-malo', 'vannes', 'lorient', 'saint-brieuc', 'guingamp', 'paimpol'],
+    [
+      'rennes',
+      'brest',
+      'quimper',
+      'saint-malo',
+      'vannes',
+      'lorient',
+      'saint-brieuc',
+      'guingamp',
+      'paimpol',
+    ],
     'BRE',
   ],
+  [['strasbourg', 'metz', 'nancy', 'reims', 'mulhouse', 'colmar', 'troyes', 'charleville'], 'GES'],
   [
-    ['strasbourg', 'metz', 'nancy', 'reims', 'mulhouse', 'colmar', 'troyes', 'charleville'],
-    'GES',
+    [
+      'lille',
+      'amiens',
+      'calais',
+      'dunkerque',
+      'arras',
+      'valenciennes',
+      'beauvais',
+      'saint-quentin',
+    ],
+    'HDF',
   ],
-  [['lille', 'amiens', 'calais', 'dunkerque', 'arras', 'valenciennes', 'beauvais', 'saint-quentin'], 'HDF'],
   [
     [
       'lyon',
@@ -125,7 +146,10 @@ const CITY_REGIONS: readonly (readonly [string[], RegionCode])[] = [
     ],
     'ARA',
   ],
-  [['marseille', 'nice', 'toulon', 'aix-en-provence', 'avignon', 'cannes', 'antibes', 'arles'], 'PAC'],
+  [
+    ['marseille', 'nice', 'toulon', 'aix-en-provence', 'avignon', 'cannes', 'antibes', 'arles'],
+    'PAC',
+  ],
   [
     [
       'bordeaux',
@@ -174,7 +198,17 @@ const CITY_REGIONS: readonly (readonly [string[], RegionCode])[] = [
     'PDL',
   ],
   [
-    ['rouen', 'caen', 'le havre', 'cherbourg', 'deauville', 'trouville', 'dieppe', 'évreux', 'lisieux'],
+    [
+      'rouen',
+      'caen',
+      'le havre',
+      'cherbourg',
+      'deauville',
+      'trouville',
+      'dieppe',
+      'évreux',
+      'lisieux',
+    ],
     'NOR',
   ],
   [
@@ -192,7 +226,17 @@ const CITY_REGIONS: readonly (readonly [string[], RegionCode])[] = [
     'CVL',
   ],
   [
-    ['dijon', 'besançon', 'belfort', 'chalon-sur-saône', 'nevers', 'auxerre', 'mâcon', 'montbéliard', 'dole'],
+    [
+      'dijon',
+      'besançon',
+      'belfort',
+      'chalon-sur-saône',
+      'nevers',
+      'auxerre',
+      'mâcon',
+      'montbéliard',
+      'dole',
+    ],
     'BFC',
   ],
   [
@@ -220,7 +264,12 @@ const CITY_REGIONS: readonly (readonly [string[], RegionCode])[] = [
  *
  * @returns the region code, or `null` for a station outside France
  */
-export function regionOfStation(name: string, lon?: number, lat?: number, stationId?: string): RegionCode | null {
+export function regionOfStation(
+  name: string,
+  lon?: number,
+  lat?: number,
+  stationId?: string,
+): RegionCode | null {
   if (isInternationalStation(name, stationId)) return null;
 
   const normalized = name.toLowerCase();

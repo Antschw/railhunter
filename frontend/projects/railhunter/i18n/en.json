@@ -57,8 +57,111 @@
     "type": "Type"
   },
   "trips": {},
-  "stats": {},
-  "achievements": {},
+  "stats": {
+    "emptyTitle": "No journey yet.",
+    "emptyMessage": "Your statistics appear as soon as you record your first journey.",
+    "emptyAction": "Record a journey",
+    "figures": {
+      "label": "Key figures",
+      "uniqueKm": "Unique kilometres",
+      "networkShare": "Share of the network",
+      "totalKm": "Total distance",
+      "journeys": "Journeys",
+      "stations": "Stations passed"
+    },
+    "sections": {
+      "byType": "By train type",
+      "byRegion": "Coverage by region",
+      "byLine": "By line",
+      "perYear": "Journeys per year",
+      "perMonth": "Journeys per month in {{year}}",
+      "records": "Records"
+    },
+    "chartSeries": "Journeys",
+    "yearChartAria": "Number of journeys per year",
+    "monthChartAria": "Number of journeys per month over the latest year",
+    "tripsOne": "1 journey",
+    "tripsOther": "{{count}} journeys",
+    "recordsLongest": "Longest journey",
+    "recordsShortest": "Shortest journey",
+    "recordRow": "{{from}} → {{to}} · {{km}}",
+    "lineUnknown": "Unknown line",
+    "regions": {
+      "ARA": "Auvergne-Rhône-Alpes",
+      "BFC": "Bourgogne-Franche-Comté",
+      "BRE": "Brittany",
+      "CVL": "Centre-Val de Loire",
+      "GES": "Grand Est",
+      "HDF": "Hauts-de-France",
+      "IDF": "Île-de-France",
+      "NOR": "Normandy",
+      "NAQ": "Nouvelle-Aquitaine",
+      "OCC": "Occitania",
+      "PDL": "Pays de la Loire",
+      "PAC": "Provence-Alpes-Côte d’Azur",
+      "COR": "Corsica"
+    }
+  },
+  "achievements": {
+    "summary": "{{unlocked}} of {{total}} unlocked",
+    "unlocked": "Unlocked",
+    "filterLabel": "Filter achievements",
+    "filters": {
+      "all": "All",
+      "unlocked": "Unlocked",
+      "locked": "Locked"
+    },
+    "items": {
+      "voyageur": {
+        "title": "Traveller",
+        "description": "Cover more than 1,000 km of unique railway lines by train."
+      },
+      "grand-voyageur": {
+        "title": "Great traveller",
+        "description": "Cover more than 3,000 km of unique railway lines by train."
+      },
+      "explorateur": {
+        "title": "Explorer",
+        "description": "Cover more than 10% of the national railway network."
+      },
+      "christophe-colomb": {
+        "title": "The Christopher Columbus of the rails",
+        "description": "Cover more than 75% of the whole railway network."
+      },
+      "noctambule": {
+        "title": "Night owl",
+        "description": "Take at least one night train journey."
+      },
+      "francilien": {
+        "title": "Île-de-France local",
+        "description": "Take at least one journey on the Île-de-France network."
+      },
+      "presque-breton": {
+        "title": "Almost Breton",
+        "description": "Take at least one journey in the Brittany region."
+      },
+      "hop-la": {
+        "title": "Hop là!",
+        "description": "Take at least one journey in the Grand Est region."
+      },
+      "franchouillard": {
+        "title": "Regional regular",
+        "description": "Take at least one TER journey on the regional lines."
+      },
+      "connaisseur": {
+        "title": "Connoisseur",
+        "description": "Have a station in your list among the bottom 10% least busy (2,196 passengers/year or fewer)."
+      },
+      "eclectique": {
+        "title": "Eclectic",
+        "description": "Take at least one journey in every administrative region of metropolitan France."
+      },
+      "enfant-du-monde": {
+        "title": "Child of the world",
+        "description": "Take at least one cross-border international journey."
+      }
+    }
+  },
   "leaderboard": {
     "heading": "Leaderboard",
     "caption": "The ten travellers who covered the most kilometres of the network",

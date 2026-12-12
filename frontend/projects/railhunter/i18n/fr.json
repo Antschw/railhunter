@@ -57,8 +57,111 @@
     "type": "Type"
   },
   "trips": {},
-  "stats": {},
-  "achievements": {},
+  "stats": {
+    "emptyTitle": "Aucun trajet pour l’instant.",
+    "emptyMessage": "Vos statistiques apparaîtront dès que vous aurez enregistré votre premier trajet.",
+    "emptyAction": "Enregistrer un trajet",
+    "figures": {
+      "label": "Chiffres clés",
+      "uniqueKm": "Kilomètres uniques",
+      "networkShare": "Part du réseau",
+      "totalKm": "Distance totale",
+      "journeys": "Trajets",
+      "stations": "Gares traversées"
+    },
+    "sections": {
+      "byType": "Répartition par type de train",
+      "byRegion": "Couverture par région",
+      "byLine": "Répartition par ligne",
+      "perYear": "Trajets par année",
+      "perMonth": "Trajets par mois en {{year}}",
+      "records": "Records"
+    },
+    "chartSeries": "Trajets",
+    "yearChartAria": "Nombre de trajets par année",
+    "monthChartAria": "Nombre de trajets par mois sur la dernière année",
+    "tripsOne": "1 trajet",
+    "tripsOther": "{{count}} trajets",
+    "recordsLongest": "Trajet le plus long",
+    "recordsShortest": "Trajet le plus court",
+    "recordRow": "{{from}} → {{to}} · {{km}}",
+    "lineUnknown": "Ligne inconnue",
+    "regions": {
+      "ARA": "Auvergne-Rhône-Alpes",
+      "BFC": "Bourgogne-Franche-Comté",
+      "BRE": "Bretagne",
+      "CVL": "Centre-Val de Loire",
+      "GES": "Grand Est",
+      "HDF": "Hauts-de-France",
+      "IDF": "Île-de-France",
+      "NOR": "Normandie",
+      "NAQ": "Nouvelle-Aquitaine",
+      "OCC": "Occitanie",
+      "PDL": "Pays de la Loire",
+      "PAC": "Provence-Alpes-Côte d’Azur",
+      "COR": "Corse"
+    }
+  },
+  "achievements": {
+    "summary": "{{unlocked}} succès débloqués sur {{total}}",
+    "unlocked": "Débloqué",
+    "filterLabel": "Filtrer les succès",
+    "filters": {
+      "all": "Tous",
+      "unlocked": "Débloqués",
+      "locked": "Verrouillés"
+    },
+    "items": {
+      "voyageur": {
+        "title": "Voyageur",
+        "description": "Parcourir plus de 1 000 km de lignes uniques en train."
+      },
+      "grand-voyageur": {
+        "title": "Grand voyageur",
+        "description": "Parcourir plus de 3 000 km de lignes uniques en train."
+      },
+      "explorateur": {
+        "title": "Explorateur",
+        "description": "Parcourir plus de 10 % du réseau ferré national."
+      },
+      "christophe-colomb": {
+        "title": "Le Christophe Colomb du rail",
+        "description": "Parcourir plus de 75 % de l’ensemble du réseau ferré."
+      },
+      "noctambule": {
+        "title": "Noctambule",
+        "description": "Effectuer au moins un trajet en train de nuit."
+      },
+      "francilien": {
+        "title": "Francilien",
+        "description": "Effectuer au moins un trajet sur le réseau Île-de-France."
+      },
+      "presque-breton": {
+        "title": "Presque Breton",
+        "description": "Effectuer au moins un trajet dans la région Bretagne."
+      },
+      "hop-la": {
+        "title": "Hop Là !",
+        "description": "Effectuer au moins un trajet dans la région Grand Est."
+      },
+      "franchouillard": {
+        "title": "Franchouillard",
+        "description": "Effectuer au moins un trajet en TER sur les lignes régionales."
+      },
+      "connaisseur": {
+        "title": "Connaisseur",
+        "description": "Avoir dans sa liste une gare du top 10 % des moins fréquentées (2 196 voyageurs/an ou moins)."
+      },
+      "eclectique": {
+        "title": "L’éclectique",
+        "description": "Effectuer au moins un trajet dans chaque région administrative de France métropolitaine."
+      },
+      "enfant-du-monde": {
+        "title": "L’enfant du monde",
+        "description": "Effectuer au moins un trajet international transfrontalier."
+      }
+    }
+  },
   "leaderboard": {
     "heading": "Classement",
     "caption": "Les dix voyageurs ayant parcouru le plus de kilomètres du réseau",

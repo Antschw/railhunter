@@ -1,7 +1,7 @@
 import type { Network, Position, Trip } from '../core/models';
 
 /** Kilometres of a great-circle arc, the reference of every discretised distance. */
-function distMeters(a: Position, b: Position): number {
+export function distMeters(a: Position, b: Position): number {
   const R = 6371000;
   const rad = (d: number) => (d * Math.PI) / 180;
   const dLat = rad(b[1] - a[1]);

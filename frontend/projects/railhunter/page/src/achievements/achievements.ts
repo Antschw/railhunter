@@ -1,11 +1,17 @@
 import { NETWORK_KM, type NationalStation, type Trip } from '../core/models';
 import { uniqueKm } from '../stats/coverage';
-import { METROPOLITAN_REGIONS, regionOfPoint, regionOfStation, type RegionCode } from '../stats/regions';
+import {
+  METROPOLITAN_REGIONS,
+  regionOfPoint,
+  regionOfStation,
+  type RegionCode,
+} from '../stats/regions';
 
 /** A station of the bottom decile of annual ridership has at most this many travellers a year. */
 export const LOW_RIDERSHIP_MAX = 2196;
 
-export type AchievementCategory = 'distance' | 'coverage' | 'mode' | 'region' | 'station' | 'international';
+export type AchievementCategory =
+  'distance' | 'coverage' | 'mode' | 'region' | 'station' | 'international';
 
 /** Everything an achievement needs, computed once from the journeys of both networks. */
 export interface AchievementContext {
@@ -135,7 +141,9 @@ export function achievementContext(
   nationalStations: readonly NationalStation[],
 ): AchievementContext {
   const stationsById = new Map(nationalStations.map((station) => [station.id, station]));
-  const stationsByName = new Map(nationalStations.map((station) => [normalizeName(station.name), station]));
+  const stationsByName = new Map(
+    nationalStations.map((station) => [normalizeName(station.name), station]),
+  );
 
   let hasNightTrain = false;
   let hasIdfJourney = false;
