@@ -11,6 +11,7 @@ import { IDF_LINES } from '../lib/idf-catalog.ts';
 import { computeRoute, getGraph } from '../lib/rail.ts';
 import { computeIdfRoute } from '../lib/rail-idf.ts';
 import { dist, findStation } from '../lib/railgraph.ts';
+import { buildRegions } from './lib/regions.mjs';
 
 const RESOURCES = 'backend/src/main/resources/railhunter/data';
 const TEST_RESOURCES = 'backend/src/test/resources/railhunter';
@@ -76,6 +77,15 @@ graph.adj.forEach((edges, node) => {
 });
 writeFileSync(`${RESOURCES}/national-graph.bin.gz`, gzipSync(Buffer.from(bytes), { level: 9 }));
 
+// ---- Regions ----
+const nationalTracks = JSON.parse(readFileSync('public/data/network-national.geojson', 'utf8'));
+const regions = buildRegions({
+  outlines: JSON.parse(readFileSync('data/raw/regions-100m.geojson', 'utf8')),
+  sncfStations: JSON.parse(readFileSync('data/raw/gares.geojson', 'utf8')),
+  tracks: nationalTracks,
+});
+json(`${RESOURCES}/regions.json`, regions.grid);
+
 // ---- Stations and services of the national network ----
 const stations = [...graph.stations.values()];
 json(
@@ -84,13 +94,18 @@ json(
     id: s.id,
     node: s.sid,
     name: s.name,
+    region: regions.ofStation(s),
     services: s.services.map(serviceCode).filter(Boolean),
   })),
 );
 const published = JSON.parse(readFileSync('public/data/stations-national.json', 'utf8'));
 json(
   `${RESOURCES}/national-stations.json`,
-  published.map((s) => ({ ...s, services: s.services.map(serviceCode).filter(Boolean) })),
+  published.map((s) => ({
+    ...s,
+    region: regions.ofStation(s),
+    services: s.services.map(serviceCode).filter(Boolean),
+  })),
 );
 json(
   `${RESOURCES}/national-services.json`,

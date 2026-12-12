@@ -2,6 +2,12 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 await mkdir('data/raw', { recursive: true });
 
+const outlines =
+  'https://etalab-datasets.geo.data.gouv.fr/contours-administratifs/latest/geojson/regions-100m.geojson';
+const outlinesResponse = await fetch(outlines);
+if (!outlinesResponse.ok) throw new Error(`regions: HTTP ${outlinesResponse.status}`);
+await writeFile('data/raw/regions-100m.geojson', await outlinesResponse.text());
+
 const jobs = [
   ['formes-des-lignes-du-rfn', 'data/raw/lignes-rfn.geojson'],
   ['liste-des-gares', 'data/raw/gares.geojson'],

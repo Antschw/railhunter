@@ -37,10 +37,11 @@ before reusing the derived files in `public/data/`.
 | Source | Datasets | Used for |
 |:--|:--|:--|
 | [SNCF open data](https://data.sncf.com) | `formes-des-lignes-du-rfn`, `liste-des-gares`, `frequentation-gares` | National network geometry, stations, ridership |
+| [Contours administratifs, Etalab](https://www.data.gouv.fr/datasets/contours-administratifs) | `regions-100m` | Region outlines |
 | [Ile-de-France Mobilites open data](https://data.iledefrance-mobilites.fr) | network traces and station locations | Ile-de-France network |
 | [OpenFreeMap](https://openfreemap.org) | vector tiles and fonts (OpenStreetMap data) | Base map |
 
-`scripts/download-data.mjs` fetches the SNCF datasets into `data/raw/` (git-ignored). The Ile-de-France files
+`scripts/download-data.mjs` fetches the SNCF datasets and the region outlines into `data/raw/` (git-ignored). The Ile-de-France files
 (`traces-idf.geojson`, `emplacement-des-gares-idf.geojson`, `gares-idf.geojson`) are currently downloaded by hand from
 the Ile-de-France Mobilites portal.
 

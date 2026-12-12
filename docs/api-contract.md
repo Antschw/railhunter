@@ -11,6 +11,7 @@ Errors are RFC 9457 Problem Details; a refused request also carries a `reason`, 
 | `DELETE` | `/trips/{id}` | Deletes a journey. `204`. |
 | `GET` | `/network/{network}/stations` | Stations of a network. Cached. |
 | `GET` | `/network/{network}/tracks` | Tracks of a network, GeoJSON. Cached. |
+| `GET` | `/network/regions` | Regions of metropolitan France, as a grid. Cached. |
 | `GET` | `/network/idf/lines` | Lines of Ile-de-France with their official colours. Cached. |
 | `GET` | `/leaderboard?network=` | Ten best travellers and the rank of the caller. `network` defaults to `NATIONAL`. |
 | `GET` | `/leaderboard/{userId}/comparison?network=` | Kilometres and counts shared with another traveller. |
@@ -37,9 +38,13 @@ The server computes the route. A journey of another account is answered `404`, e
 
 ## Stations, tracks and lines
 
-- National station: `{ id, name, lon, lat, aliases, commune, ridership, services }`. A service reads
+- National station: `{ id, name, lon, lat, aliases, commune, ridership, region, services }`. `region` is a region
+  code, or `null` abroad. A service reads
   `<trainType>:<code>`; two stations sharing one are linked by a direct train of that type.
 - Ile-de-France station: `{ id, name, lon, lat, commune, lines, modes, color }`.
+- Regions: `{ west, south, cellsPerDegree, columns, regions, rows }`. `regions` lists `{ code, networkKm }`. The cell
+  of a point is `column = floor((lon - west) * cellsPerDegree)`, `row = floor((lat - south) * cellsPerDegree)`. A row
+  is a flat list of pairs `column, index`: from that column on, the region is `regions[index]`, or none for `-1`.
 - Line: `{ code, name, shortName, mode, color, textColor }`.
 - National track properties: `code`, `troncon`, `lgv` (`1` for a high-speed line). Ile-de-France track properties:
   `line`, `name`, `mode`, `modeLabel`, `color`.
