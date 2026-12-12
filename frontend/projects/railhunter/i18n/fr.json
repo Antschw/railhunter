@@ -59,5 +59,39 @@
   "trips": {},
   "stats": {},
   "achievements": {},
-  "leaderboard": {}
+  "leaderboard": {
+    "heading": "Classement",
+    "caption": "Les dix voyageurs ayant parcouru le plus de kilomètres du réseau",
+    "loadFailed": "Impossible de charger le classement.",
+    "loadFailedHint": "Vérifiez votre connexion, puis réessayez.",
+    "empty": "Aucun voyageur n’a encore enregistré de trajet sur ce réseau.",
+    "emptyHint": "Ajoutez votre premier trajet pour apparaître ici.",
+    "you": "Vous",
+    "yourRank": "Votre rang : #{{rank}} sur {{travellers}} voyageurs",
+    "noRank": "Vous n’avez pas encore enregistré de trajet sur ce réseau.",
+    "addJourney": "Ajouter un trajet",
+    "columns": {
+      "rank": "Rang",
+      "traveller": "Voyageur",
+      "uniqueKm": "Km uniques",
+      "coverage": "Couverture",
+      "totalKm": "Km totaux",
+      "journeys": "Trajets",
+      "regions": "Régions",
+      "lines": "Lignes",
+      "favouriteTrain": "Train favori",
+      "compare": "Comparer"
+    },
+    "dialog": {
+      "title": "Comparaison avec {{name}}",
+      "loading": "Chargement de la comparaison…",
+      "close": "Fermer",
+      "onlyMe": "Seulement vous",
+      "common": "En commun",
+      "onlyThem": "Seulement eux",
+      "overlap": "Chevauchement mutuel : {{percent}}",
+      "regionsCounts": "{{common}} régions en commun · {{onlyMe}} seulement vous · {{onlyThem}} seulement eux",
+      "linesCounts": "{{common}} lignes en commun · {{onlyMe}} seulement vous · {{onlyThem}} seulement eux"
+    }
+  }
 }

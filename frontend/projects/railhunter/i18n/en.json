@@ -59,5 +59,39 @@
   "trips": {},
   "stats": {},
   "achievements": {},
-  "leaderboard": {}
+  "leaderboard": {
+    "heading": "Leaderboard",
+    "caption": "The ten travellers who covered the most kilometres of the network",
+    "loadFailed": "The leaderboard could not be loaded.",
+    "loadFailedHint": "Check your connection, then try again.",
+    "empty": "No traveller has recorded a journey on this network yet.",
+    "emptyHint": "Add your first journey to appear here.",
+    "you": "You",
+    "yourRank": "Your rank: #{{rank}} of {{travellers}} travellers",
+    "noRank": "You have not recorded any journey on this network yet.",
+    "addJourney": "Add a journey",
+    "columns": {
+      "rank": "Rank",
+      "traveller": "Traveller",
+      "uniqueKm": "Unique km",
+      "coverage": "Coverage",
+      "totalKm": "Total km",
+      "journeys": "Journeys",
+      "regions": "Regions",
+      "lines": "Lines",
+      "favouriteTrain": "Favourite train",
+      "compare": "Compare"
+    },
+    "dialog": {
+      "title": "Comparison with {{name}}",
+      "loading": "Loading the comparison…",
+      "close": "Close",
+      "onlyMe": "Only you",
+      "common": "In common",
+      "onlyThem": "Only them",
+      "overlap": "Mutual overlap: {{percent}}",
+      "regionsCounts": "{{common}} regions in common · {{onlyMe}} only you · {{onlyThem}} only them",
+      "linesCounts": "{{common}} lines in common · {{onlyMe}} only you · {{onlyThem}} only them"
+    }
+  }
 }
