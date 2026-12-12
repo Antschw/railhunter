@@ -1,0 +1,45 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":dependencyDashboard",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "timezone": "Europe/Paris",
+  "hostRules": [
+    {
+      "matchHostNames": ["maven.pkg.github.com"],
+      "hostType": "maven",
+      "token": "{{ secrets.SCHWAGER_PACKAGES_TOKEN }}"
+    },
+    {
+      "matchHostNames": ["npm.pkg.github.com"],
+      "hostType": "npm",
+      "token": "{{ secrets.SCHWAGER_PACKAGES_TOKEN }}"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Hub contracts: a contract upgrade is always reviewed, never automerged",
+      "groupName": "Hub contracts",
+      "matchPackageNames": [
+        "fr.schwager:schwager-build-parent",
+        "fr.schwager:module-api",
+        "fr.schwager:schwager-bom",
+        "@antschw/schwager-app-api",
+        "@antschw/schwager-ui"
+      ],
+      "automerge": false
+    },
+    {
+      "description": "Angular toolchain updates in one group",
+      "groupName": "Angular",
+      "matchPackagePatterns": ["^@angular/", "^@angular-eslint/"]
+    },
+    {
+      "description": "TypeScript is pinned by the Angular toolchain, do not update it alone",
+      "matchPackageNames": ["typescript"],
+      "enabled": false
+    }
+  ]
+}

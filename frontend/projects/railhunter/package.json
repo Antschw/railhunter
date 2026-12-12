@@ -1,0 +1,21 @@
+{
+  "name": "@antschw/railhunter",
+  "version": "0.0.0",
+  "description": "RailHunter application for the schwager.fr hub: record SNCF and Ile-de-France train journeys",
+  "sideEffects": false,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Antschw/railhunter"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "@antschw/schwager-app-api": "~2026.0.0",
+    "@antschw/schwager-ui": "~2026.0.0",
+    "@jsverse/transloco": "^8.4.0"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": "RailHunter",
+  "greeting": "Bonjour {{name}}",
+  "anonymous": "Bonjour voyageur",
+  "ping": "Interroger le backend",
+  "version": "Version du backend : {{version}}"
+}

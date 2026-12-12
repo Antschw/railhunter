@@ -25,6 +25,9 @@ data/raw/
 *.key
 settings.xml
 .npmrc
+# frontend/.npmrc only maps the @antschw scope to the GitHub Packages registry
+# and holds no credential, so it is committed
+!frontend/.npmrc
 
 # IDE and OS
 .idea/
