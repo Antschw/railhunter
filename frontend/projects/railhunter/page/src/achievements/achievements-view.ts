@@ -29,6 +29,7 @@ type AchievementFilter = 'all' | 'unlocked' | 'locked';
           }}
         </p>
         <sw-segmented
+          class="w-full sm:w-80"
           [options]="filterOptions"
           [value]="filter()"
           [ariaLabel]="'railhunter.achievements.filterLabel' | transloco"

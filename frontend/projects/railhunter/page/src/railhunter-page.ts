@@ -58,6 +58,7 @@ type ViewName = (typeof VIEWS)[number];
         (valueChange)="show($event)"
       />
       <sw-segmented
+        class="w-full sm:w-64"
         [options]="networks"
         [value]="store.network()"
         [ariaLabel]="'railhunter.networks.label' | transloco"

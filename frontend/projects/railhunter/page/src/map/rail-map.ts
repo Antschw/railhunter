@@ -254,7 +254,8 @@ export async function createRailMap(options: RailMapOptions): Promise<RailMapCon
     map.touchZoomRotate.disableRotation();
     map.keyboard.disableRotation();
     map.addControl(new maplibre.NavigationControl({ showCompass: false }), 'top-right');
-    await new Promise<void>((resolve) => map.once('load', () => resolve()));
+    // Not `load`, which waits for every tile: a single slow one would hide the whole map.
+    await new Promise<void>((resolve) => map.once('style.load', () => resolve()));
   } catch (error) {
     map.remove();
     throw error;
@@ -333,7 +334,8 @@ class MapLibreController implements RailMapController {
   fitBounds(bounds: Bounds, fit: FitOptions): void {
     this.map.fitBounds(mutable(bounds), {
       padding: FIT_PADDING,
-      maxZoom: fit.maxZoom,
+      // MapLibre computes an invalid position from an explicit `undefined`.
+      ...(fit.maxZoom === undefined ? {} : { maxZoom: fit.maxZoom }),
       duration: fit.animate ? 800 : 0,
     });
   }
