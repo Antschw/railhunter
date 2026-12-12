@@ -26,12 +26,14 @@ public class RailwayDataService {
   static final String NATIONAL_TRACKS_PATH = "railhunter/data/national-network.geojson";
   static final String IDF_TRACKS_PATH = "railhunter/data/idf-network.geojson";
   static final String IDF_LINES_PATH = "railhunter/data/idf-lines.json";
+  static final String REGIONS_PATH = "railhunter/data/regions.json";
 
   private final DataAsset nationalStations;
   private final DataAsset idfStations;
   private final DataAsset nationalTracks;
   private final DataAsset idfTracks;
   private final DataAsset idfLines;
+  private final DataAsset regions;
 
   /** Loads all railway reference datasets from the classpath into memory. */
   public RailwayDataService() {
@@ -40,7 +42,8 @@ public class RailwayDataService {
     this.nationalTracks = loadResource(NATIONAL_TRACKS_PATH);
     this.idfTracks = loadResource(IDF_TRACKS_PATH);
     this.idfLines = loadResource(IDF_LINES_PATH);
-    LOG.debug("Loaded 5 railway reference datasets into memory");
+    this.regions = loadResource(REGIONS_PATH);
+    LOG.debug("Loaded 6 railway reference datasets into memory");
   }
 
   /**
@@ -86,6 +89,15 @@ public class RailwayDataService {
    */
   public DataAsset idfLines() {
     return idfLines;
+  }
+
+  /**
+   * Returns the regions grid dataset.
+   *
+   * @return the in-memory regions asset
+   */
+  public DataAsset regions() {
+    return regions;
   }
 
   static DataAsset loadResource(String resourcePath) {

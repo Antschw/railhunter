@@ -43,17 +43,36 @@ class NetworkResourceTest {
     var nationalTracks = asset("c".repeat(64), "national-tracks");
     var idfTracks = asset("d".repeat(64), "idf-tracks");
     var idfLines = asset("e".repeat(64), "idf-lines");
+    var regions = asset("g".repeat(64), "regions");
     when(dataService.nationalStations()).thenReturn(nationalStations);
     when(dataService.idfStations()).thenReturn(idfStations);
     when(dataService.nationalTracks()).thenReturn(nationalTracks);
     when(dataService.idfTracks()).thenReturn(idfTracks);
     when(dataService.idfLines()).thenReturn(idfLines);
+    when(dataService.regions()).thenReturn(regions);
 
     assertServed(resource.nationalStations(request), nationalStations, "national-stations");
     assertServed(resource.idfStations(request), idfStations, "idf-stations");
     assertServed(resource.nationalTracks(request), nationalTracks, "national-tracks");
     assertServed(resource.idfTracks(request), idfTracks, "idf-tracks");
     assertServed(resource.idfLines(request), idfLines, "idf-lines");
+    assertServed(resource.regions(request), regions, "regions");
+  }
+
+  @Test
+  @DisplayName("the regions route answers 304 with the same ETag when the client tag matches")
+  void regions_route_answers_304_when_the_client_tag_matches() {
+    var regions = asset("g".repeat(64), "regions");
+    when(dataService.regions()).thenReturn(regions);
+    when(request.evaluatePreconditions(any(EntityTag.class)))
+        .thenReturn(Response.status(Response.Status.NOT_MODIFIED));
+
+    var response = resource.regions(request);
+
+    assertThat(response.getStatus()).isEqualTo(304);
+    assertThat(response.getEntity()).isNull();
+    assertThat(response.getHeaderString(HttpHeaders.ETAG)).isEqualTo("\"" + "g".repeat(64) + "\"");
+    assertThat(response.getHeaderString(HttpHeaders.CACHE_CONTROL)).isEqualTo(CACHE_CONTROL);
   }
 
   @Test

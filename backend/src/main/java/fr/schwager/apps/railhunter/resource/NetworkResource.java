@@ -100,6 +100,19 @@ public class NetworkResource {
     return serve(railwayDataService.idfLines(), request);
   }
 
+  /**
+   * Streams the regions grid dataset, or answers {@code 304 Not Modified} when the client tag
+   * matches.
+   *
+   * @param request the current HTTP request preconditions evaluator
+   * @return the cached dataset response or {@code 304 Not Modified}
+   */
+  @GET
+  @Path("/regions")
+  public Response regions(@Context Request request) {
+    return serve(railwayDataService.regions(), request);
+  }
+
   private static Response serve(DataAsset asset, Request request) {
     var etag = new EntityTag(asset.etag());
     var preconditions = request.evaluatePreconditions(etag);

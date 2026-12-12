@@ -7,6 +7,8 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import fr.schwager.apps.railhunter.coverage.RegionIndex;
 import fr.schwager.apps.railhunter.entity.Network;
 import fr.schwager.apps.railhunter.entity.RailTrip;
 import fr.schwager.apps.railhunter.entity.TrainType;
@@ -47,7 +49,13 @@ class LeaderboardServiceTest {
   @BeforeEach
   void setUp() {
     clock = new MutableClock(Instant.parse("2026-01-01T00:00:00Z"));
-    service = new LeaderboardService(tripRepository, userDirectory, callerIdentity, clock);
+    service =
+        new LeaderboardService(
+            tripRepository,
+            userDirectory,
+            callerIdentity,
+            new RegionIndex(new ObjectMapper()),
+            clock);
   }
 
   @Test
@@ -213,7 +221,9 @@ class LeaderboardServiceTest {
     var nationalResponse = service.leaderboard(Network.NATIONAL);
     var idfResponse = service.leaderboard(Network.IDF);
 
-    assertThat(nationalResponse.entries().getFirst().regions()).isEqualTo(2);
+    // The straight Paris-Lyon path crosses Ile-de-France, Centre-Val de Loire,
+    // Bourgogne-Franche-Comte and Auvergne-Rhone-Alpes.
+    assertThat(nationalResponse.entries().getFirst().regions()).isEqualTo(4);
     assertThat(nationalResponse.entries().getFirst().lines()).isZero();
     assertThat(idfResponse.entries().getFirst().regions()).isZero();
     assertThat(idfResponse.entries().getFirst().lines()).isEqualTo(1);
@@ -284,7 +294,7 @@ class LeaderboardServiceTest {
     var aliceTrip = trip(alice, 200, 2.0, 48.0, 2.02, 48.0);
     aliceTrip.fromName = "Paris";
     aliceTrip.toName = "Orleans";
-    var bobTrip = trip(bob, 200, 2.01, 48.0, 2.03, 48.0);
+    var bobTrip = trip(bob, 200, 2.01, 48.0, 4.85, 45.76);
     bobTrip.fromName = "Paris";
     bobTrip.toName = "Lyon Part-Dieu";
     when(tripRepository.listByNetwork(Network.NATIONAL)).thenReturn(List.of(aliceTrip, bobTrip));
@@ -300,9 +310,11 @@ class LeaderboardServiceTest {
     assertThat(response.callerOnlyKm()).isPositive();
     assertThat(response.otherOnlyKm()).isPositive();
     assertThat(response.overlapPercent()).isGreaterThan(0).isLessThan(100);
-    assertThat(response.commonRegions()).isEqualTo(2);
+    // Alice stays in Centre-Val de Loire; Bob's Paris-Lyon path adds Bourgogne-Franche-Comte and
+    // Auvergne-Rhone-Alpes on top of it.
+    assertThat(response.commonRegions()).isEqualTo(1);
     assertThat(response.callerOnlyRegions()).isZero();
-    assertThat(response.otherOnlyRegions()).isEqualTo(1);
+    assertThat(response.otherOnlyRegions()).isEqualTo(2);
     assertThat(response.commonLines()).isZero();
     assertThat(response.callerOnlyLines()).isZero();
     assertThat(response.otherOnlyLines()).isZero();

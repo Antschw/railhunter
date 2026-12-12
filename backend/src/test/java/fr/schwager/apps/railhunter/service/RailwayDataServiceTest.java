@@ -31,6 +31,7 @@ class RailwayDataServiceTest {
     assertThat(dataService.nationalTracks().size()).isPositive();
     assertThat(dataService.idfTracks().size()).isPositive();
     assertThat(dataService.idfLines().size()).isPositive();
+    assertThat(dataService.regions().size()).isPositive();
   }
 
   @Test
@@ -41,6 +42,7 @@ class RailwayDataServiceTest {
     assertEtag(dataService.nationalTracks(), "railhunter/data/national-network.geojson");
     assertEtag(dataService.idfTracks(), "railhunter/data/idf-network.geojson");
     assertEtag(dataService.idfLines(), "railhunter/data/idf-lines.json");
+    assertEtag(dataService.regions(), "railhunter/data/regions.json");
   }
 
   @Test

@@ -1,8 +1,8 @@
 package fr.schwager.apps.railhunter.service;
 
 import fr.schwager.apps.railhunter.coverage.CoverageCalculator;
-import fr.schwager.apps.railhunter.coverage.RegionLocator;
-import fr.schwager.apps.railhunter.coverage.RegionLocator.RegionCode;
+import fr.schwager.apps.railhunter.coverage.RegionCode;
+import fr.schwager.apps.railhunter.coverage.RegionIndex;
 import fr.schwager.apps.railhunter.dto.ComparisonResponse;
 import fr.schwager.apps.railhunter.dto.ComparisonResponse.OtherTraveller;
 import fr.schwager.apps.railhunter.dto.LeaderboardEntry;
@@ -52,6 +52,7 @@ public class LeaderboardService {
   private final RailTripRepository tripRepository;
   private final UserDirectory userDirectory;
   private final CallerIdentity callerIdentity;
+  private final RegionIndex regionIndex;
   private final Clock clock;
   private final Map<Network, CachedRanking> cache = new EnumMap<>(Network.class);
   private final Object lock = new Object();
@@ -62,23 +63,27 @@ public class LeaderboardService {
    * @param tripRepository the journeys
    * @param userDirectory the hub directory giving the display names
    * @param callerIdentity the port giving the identity of the account making the current request
+   * @param regionIndex the exported regions grid and station table
    */
   @Inject
   public LeaderboardService(
       RailTripRepository tripRepository,
       UserDirectory userDirectory,
-      CallerIdentity callerIdentity) {
-    this(tripRepository, userDirectory, callerIdentity, Clock.systemUTC());
+      CallerIdentity callerIdentity,
+      RegionIndex regionIndex) {
+    this(tripRepository, userDirectory, callerIdentity, regionIndex, Clock.systemUTC());
   }
 
   LeaderboardService(
       RailTripRepository tripRepository,
       UserDirectory userDirectory,
       CallerIdentity callerIdentity,
+      RegionIndex regionIndex,
       Clock clock) {
     this.tripRepository = tripRepository;
     this.userDirectory = userDirectory;
     this.callerIdentity = callerIdentity;
+    this.regionIndex = regionIndex;
     this.clock = clock;
   }
 
@@ -233,10 +238,10 @@ public class LeaderboardService {
     return top;
   }
 
-  private static Set<RegionCode> regionsOf(List<RailTrip> trips) {
+  private Set<RegionCode> regionsOf(List<RailTrip> trips) {
     Set<RegionCode> regions = EnumSet.noneOf(RegionCode.class);
     for (var trip : trips) {
-      regions.addAll(RegionLocator.regionsOf(trip));
+      regions.addAll(regionIndex.regionsOf(trip));
     }
     return regions;
   }
